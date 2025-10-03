@@ -1,0 +1,171 @@
+<app-landing-header></app-landing-header>
+
+<div id="site-content" class="site-content mt-custom-top">
+    <div id="inner-content" class="inner-content">
+        <div class="page-content">
+            <section class="contact-top">
+                <div class="container">
+                    <!-- Espacement responsive pour le haut de page -->
+                    <div class="row pt-md-5 pt-4 mt-md-5 mt-4"></div>
+
+                    <div class="row">
+                        <div class="col-12 text-center">
+                            <div class="box-wrap-contact mb-4">
+                                <h3 class="heading">ENTRER EN CONTACT</h3>
+                                   
+                                <div class="pb-2 pb-md-1"></div>
+                                <div class="title-heading text-color-title-sidebar fs-3 fs-md-2">
+                                    Nous aimerions connaître votre position géographique <br class="d-none d-md-block" /> afin de
+                                    faciliter votre recherche de notre établissement.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row justify-content-center" style=" margin-top:5%;">
+                        <!-- Our Address -->
+                        <div class="col-lg-4 col-md-6 col-sm-12 mb-4 d-flex">
+                            <div class="fl-icon-box text-center w-100 p-3 p-md-4">
+                                   
+                                <div class="icon-wrap">
+                                    <i class="bx bxs-location-plus"></i>
+                                </div>
+                                   
+                                <div class="py-md-3 py-2"></div>
+                                <h4 class="text-color-title-sidebar">Notre Adresse</h4>
+                                   
+                                <div class="pb-1"></div>
+                                <ul class="list-unstyled">
+                                    <li class="sub-box">
+                                        Bâtiment PSD, 2 Rue AlBahr, Loskia Sripur, Jamukara.
+                                    </li>
+                                </ul>
+                                   
+                            </div>
+                        </div>
+
+                        <!-- Our Phones -->
+                        <div class="col-lg-4 col-md-6 col-sm-12 mb-4 d-flex">
+                            <div class="fl-icon-box text-center w-100 p-3 p-md-4">
+                                   
+                              
+                                <div class="icon-wrap">
+                                    <i class="ri-phone-line"></i>
+                                </div>
+                                   
+                                <div class="py-md-3 py-2"></div>
+                                <h4 class="text-color-title-sidebar">Nos Téléphones</h4>
+                                   
+                                <div class="pb-1"></div>
+                                <ul class="list-unstyled">
+                                    <li class="sub-box">
+                                        Téléphone du bureau : 0029129102320
+                                    </li>
+                                    <li class="sub-box">
+                                        Mobile : 000 2324 39493
+                                    </li>
+                                </ul>
+                                   
+                            </div>
+                        </div>
+
+                        <!-- Our Emails -->
+                        <div class="col-lg-4 col-md-6 col-sm-12 mb-4 d-flex">
+                            <div class="fl-icon-box text-center w-100 p-3 p-md-4">
+                                   
+                                <div class="icon-wrap">
+                                    <i class="ri-mail-send-fill"></i>
+                                </div>
+                                   
+                                <div class="py-md-3 py-2"></div>
+                                <h4 class="text-color-title-sidebar">Nos Emails</h4>
+                                   
+                                <div class="pb-1"></div>
+                                <ul class="list-unstyled">
+                                    <li class="sub-box">
+                                        Email principal : namexwebsite.com
+                                    </li>
+                                    <li class="sub-box">
+                                        Inquiries : Infoxorex.com
+                                    </li>
+                                </ul>
+                                   
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Espacement responsive entre les sections -->
+                </div>
+            </section>
+
+            <section class="contact-bot" >
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-6 col-md-12 mb-4 mb-lg-0">
+                            <div class="box-map-contact embed-responsive embed-responsive-4by3">
+                                <iframe class="embed-responsive-item"
+                                    src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d7302.453092836291!2d90.47477022812872!3d23.77494577893369!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1svi!2s!4v1627293157601!5m2!1svi!2s"
+                                    allowfullscreen="" loading="lazy"></iframe>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6 col-md-12">
+                            <div class="box-form-contact h-100">
+                                <!-- Espacement responsive pour mobile -->
+                                <div class="d-lg-none py-3 py-md-4"></div>
+                                <form class="content-form" id="contactform" action="./contact/contact-process.php"
+                                    method="post" accept-charset="utf-8">
+
+                                    <div class="row mb-3">
+                                        <div class="col-md-6 mb-3 mb-md-0">
+                                            <input tabindex="1" id="name" name="name" value=""
+                                                class="input-contact form-control" type="text" placeholder="Nom complet"
+                                                required />
+                                        </div>
+                                        <div class="col-md-6">
+                                            <input tabindex="2" id="phone" name="phone" value=""
+                                                class="input-contact form-control" type="text"
+                                                placeholder="Numéro de téléphone" required />
+                                        </div>
+                                    </div>
+
+                                    <div class="row mb-3">
+                                        <div class="col-md-6 mb-3 mb-md-0">
+                                            <input type="email" tabindex="3" id="email" name="email" value=""
+                                                class="input-contact form-control" placeholder="Adresse email"
+                                                required />
+                                        </div>
+                                        <div class="col-md-6">
+                                            <input type="text" tabindex="4" id="subject" name="subject" value=""
+                                                class="form-control" placeholder="Sujet" />
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-4">
+                                        <textarea name="message" tabindex="5" placeholder="Votre message"
+                                            class="form-control" rows="5" maxlength="1000"></textarea>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col">
+                                            <div class="box-submit text-center text-md-start">
+                                                <button name="submit" id="submit" type="submit"
+                                                    class="themesflat-button bg-accent btn-submit btn btn-primary w-100 w-md-auto"
+                                                    role="button"><span>Envoyer</span></button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div><!--/box-form-contact-->
+                        </div>
+                    </div>
+
+                    <!-- Espacement responsive en bas de page -->
+                    <div class="row py-md-5 py-4 my-md-5 my-4"></div>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+
+<app-landing-footer></app-landing-footer>

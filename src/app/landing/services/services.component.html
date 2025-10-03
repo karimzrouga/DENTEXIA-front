@@ -1,0 +1,141 @@
+<app-landing-header></app-landing-header>
+
+<!-- Main Content -->
+<div id="main-content" class="site-main clearfix">
+  <div id="content-wrap">
+    <div id="site-content" class="site-content clearfix">
+      <div id="inner-content" class="inner-content-wrap">
+        <div class="page-content">
+
+          <section class="fl-row intro-middle">
+            <div class="container-custom">
+              <div class="row-custom">
+                <div class="container-custom text-center">
+                  <h3 class="heading wow fadeInDown mb-4-custom">
+                    Nos Services
+                  </h3>
+                </div>
+                <!-- Services -->
+                <div *ngFor="let service of services" class="col-custom col-lg-4-custom col-md-6-custom col-sm-12-custom">
+                  <div class="box-item wow fadeInUp">
+                    <!-- Image -->
+                    <div class="img">
+                      <img [src]="service.url" [alt]="service.title" class="img-fluid-custom" />
+                    </div>
+
+                    <!-- Texte -->
+                    <div class="box-wrap">
+                      <div class="title">
+                        <a href="service-details.html">{{ service.title }}</a>
+                      </div>
+                      <p class="pdt-10 text-color-title-sidebar">
+                        {{ service.description }}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!--/intro-middle-->
+          <section class="services-faq">
+            <div class="container-custom">
+              <div class="row-custom">
+                <div class="themesflat-spacer clearfix" data-desktop="130" data-mobile="70" data-smobile="70"></div>
+              </div>
+              <div class="row-custom">
+                <div class="col-custom col-lg-6-custom col-md-12-custom col-sm-12-custom">
+                  <div class="box-services-faq wow fadeInUp">
+                    <div class="box-wrap-services-faq">
+                      <div class="feature-box-services-fqa">
+                        <img src="assets/landing/image/thumbnails/Group962.png" alt="FAQ Icon">
+                      </div>
+                      <div class="content-services-faq">
+                        <div class="themesflat-spacer clearfix" data-desktop="10" data-mobile="10" data-smobile="10">
+                        </div>
+                        <div class="title-heading">
+                          FAQ
+                        </div>
+                        <p>Retrouvez les réponses aux questions fréquentes sur nos services de design et fabrication numérique.</p>
+                        <div class="themesflat-spacer clearfix" data-desktop="50" data-mobile="50" data-smobile="50">
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="themesflat-spacer clearfix" data-desktop="63" data-mobile="50" data-smobile="50"></div>
+
+                    <div class="box-faq">
+                      <div class="item-faq" *ngFor="let item of leftFaqItems">
+                        <div class="title-heading-faq" (click)="toggleFaqItem(item)">
+                          <div class="themesflat-spacer clearfix" data-desktop="28" data-mobile="28" data-smobile="28">
+                          </div>
+                          <h4>
+                            <span>{{item.id | number:'2.0'}}.</span>
+                            <span class="pdl-12">{{item.question}}</span>
+                            <span class="faq-indicator">{{item.isOpen ? '-' : '+'}}</span>
+                          </h4>
+                          <div class="themesflat-spacer clearfix" data-desktop="17" data-mobile="17" data-smobile="17">
+                          </div>
+                        </div>
+                        <div class="content-item-faq" [class.active]="item.isOpen">
+                          <div class="themesflat-spacer clearfix" data-desktop="24" data-mobile="24" data-smobile="24">
+                          </div>
+                          <p>
+                            {{item.answer}}
+                          </p>
+                          <div class="themesflat-spacer clearfix" data-desktop="25" data-mobile="25" data-smobile="25">
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-custom col-lg-6-custom col-md-12-custom col-sm-12-custom">
+                  <div class="box-services-faq wow fadeInUp">
+                    <div class="themesflat-spacer clearfix" data-desktop="30" data-mobile="30" data-smobile="30"></div>
+                    <div class="box-faq">
+                      <div class="item-faq" *ngFor="let item of rightFaqItems">
+                        <div class="title-heading-faq" (click)="toggleFaqItem(item)">
+                          <div class="themesflat-spacer clearfix" data-desktop="27" data-mobile="27" data-smobile="27">
+                          </div>
+                          <h4>
+                            <span>{{item.id | number:'2.0'}}.</span>
+                            <span class="pdl-12">{{item.question}}</span>
+                            <span class="faq-indicator">{{item.isOpen ? '-' : '+'}}</span>
+                          </h4>
+                          <div class="themesflat-spacer clearfix" data-desktop="16" data-mobile="16" data-smobile="16">
+                          </div>
+                        </div>
+                        <div class="content-item-faq" [class.active]="item.isOpen">
+                          <div class="themesflat-spacer clearfix" data-desktop="24" data-mobile="24" data-smobile="24">
+                          </div>
+                          <p>
+                            {{item.answer}}
+                          </p>
+                          <div class="themesflat-spacer clearfix" data-desktop="25" data-mobile="25" data-smobile="25">
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="row-custom">
+                <div class="themesflat-spacer clearfix" data-desktop="233" data-mobile="170" data-smobile="80"></div>
+              </div>
+            </div>
+          </section>
+        </div>
+        <!--.page-content-->
+      </div>
+      <!--#inner-content-->
+    </div>
+    <!--site-content-->
+  </div>
+  <!--#content-wrap-->
+</div>
+<!--#main-content-->
+
+<app-landing-footer></app-landing-footer>

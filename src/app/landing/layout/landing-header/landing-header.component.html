@@ -1,0 +1,60 @@
+<!-- landing-header.component.html -->
+<header class="header downscrolled clearfix" [class.scrolled]="isScrolled" [class.menu-open]="isMenuOpen">
+    <div class="header-container">
+        <div class="site-header">
+            <div class="logo">
+                <a [routerLink]="['/']" title="Accueil">
+                    <img src="assets/landing/image/LogoDark.png" alt="Logo" class="logo-img">
+                </a>
+            </div>
+
+            <div class="nav-wrap">
+                <nav class="mainnav">
+                    <ul class="menu">
+                        <li *ngFor="let item of menuItems" [class.active]="isActive(item.route)" class="menu-item">
+                            <a [routerLink]="[item.route]" [title]="item.title">
+                                {{ item.title }}
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="contact">
+                <div class="top-bar-right">
+                    <div class="button-header">
+                        <a routerLink="/auth/login" class="button-primary btn-header">
+                            <span>COMMANDER</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="btn-menu" (click)="toggleMenu()" [class.active]="isMenuOpen">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Menu mobile qui descend depuis la navbar -->
+    <div class="mobile-menu-down" [class.active]="isMenuOpen">
+        <nav class="mobile-nav">
+            <ul class="mobile-menu-list">
+                <li *ngFor="let item of menuItems" [class.active]="isActive(item.route)" class="mobile-menu-item">
+                    <a [routerLink]="[item.route]" (click)="closeMenu()" [title]="item.title">
+                        <span class="menu-icon"></span>
+                        {{ item.title }}
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="mobile-menu-footer">
+            <a routerLink="/auth/login" class="mobile-button-primary" (click)="closeMenu()">
+                COMMANDER
+            </a>
+        </div>
+    </div>
+</header>

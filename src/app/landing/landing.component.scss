@@ -1,0 +1,912 @@
+/* Loader overlay plein écran */
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1050;
+  animation: fadeIn 0.4s ease-in-out;
+}
+.custom-spinner {
+  color: #33B9CB;       /* Spinner avec ta couleur */
+  border-width: 0.25em; /* optionnel : épaisseur */
+  width: 2.8rem;          /* optionnel : taille */
+  height: 2.8rem;
+}
+
+.loading-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Logo animé */
+.loading-logo {
+  width: 120px;  /* taille ajustable */
+  height: auto;
+  animation: pulse 1.2s infinite alternate;
+}
+
+/* Fade animation for main content */
+.fade-in {
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+/* Carousel image */
+.carousel-img {
+  max-height: 400px;
+  object-fit: cover;
+  border-radius: 1rem;
+}
+
+/* Animations */
+@keyframes pulse {
+  from { transform: scale(1); opacity: 0.7; }
+  to { transform: scale(1.1); opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+
+
+// ============================================================================
+// VARIABLES
+// ============================================================================
+$primary-color: #33B9CB;
+$secondary-color: #6c757d;
+$text-dark: #333;
+$text-light: #6c757d;
+$bg-white: #fff;
+$bg-light: #f8f9fa;
+$border-radius: 1rem;
+$shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+$shadow-hover: 0 0 25px rgba(0, 0, 0, 0.12);
+
+// Typography
+$font-primary: 'Inter', 'Roboto', sans-serif;
+$font-secondary: 'Roboto', sans-serif;
+
+$base-font-size: 1rem;
+$heading-font-weight: 700;
+$text-font-weight: 400;
+
+$line-height-base: 1.6;
+$line-height-heading: 1.2;
+
+$h1-size: 2.5rem;
+$h2-size: 2rem;
+$h3-size: 1.75rem;
+$h4-size: 1.5rem;
+$h5-size: 1.25rem;
+$h6-size: 1rem;
+
+// Breakpoints
+$breakpoint-xs: 480px;
+$breakpoint-sm: 576px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 992px;
+$breakpoint-xl: 1200px;
+$breakpoint-xxl: 1400px;
+
+// ============================================================================
+// MIXINS
+// ============================================================================
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == xs {
+    @media (max-width: #{$breakpoint-xs}) { @content; }
+  }
+  @if $breakpoint == sm {
+    @media (max-width: #{$breakpoint-sm}) { @content; }
+  }
+  @if $breakpoint == md {
+    @media (max-width: #{$breakpoint-md}) { @content; }
+  }
+  @if $breakpoint == lg {
+    @media (max-width: #{$breakpoint-lg}) { @content; }
+  }
+  @if $breakpoint == xl {
+    @media (max-width: #{$breakpoint-xl}) { @content; }
+  }
+  @if $breakpoint == xxl {
+    @media (max-width: #{$breakpoint-xxl}) { @content; }
+  }
+}
+
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+@mixin grid($columns, $gap: 1rem) {
+  display: grid;
+  grid-template-columns: repeat($columns, 1fr);
+  gap: $gap;
+}
+
+// ============================================================================
+// RESET & BASE STYLES
+// ============================================================================
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: $font-primary;
+  font-size: $base-font-size;
+  line-height: $line-height-base;
+  color: $text-dark;
+  overflow-x: hidden;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+
+  @include respond-to(xl) {
+    max-width: 1140px;
+  }
+  
+  @include respond-to(lg) {
+    max-width: 960px;
+  }
+  
+  @include respond-to(md) {
+    max-width: 720px;
+  }
+  
+  @include respond-to(sm) {
+    max-width: 540px;
+    padding: 0 0.75rem;
+  }
+  
+  @include respond-to(xs) {
+    padding: 0 0.5rem;
+  }
+}
+
+// ============================================================================
+// TYPOGRAPHY
+// ============================================================================
+h1, h2, h3, h4, h5, h6 {
+  font-family: $font-primary;
+  font-weight: $heading-font-weight;
+  line-height: $line-height-heading;
+  margin-bottom: 1rem;
+  color: $text-dark;
+}
+
+h1 { font-size: $h1-size; }
+h2 { font-size: $h2-size; }
+h3 { font-size: $h3-size; }
+h4 { font-size: $h4-size; }
+h5 { font-size: $h5-size; }
+h6 { font-size: $h6-size; }
+
+p {
+  font-size: $base-font-size;
+  line-height: $line-height-base;
+  color: $text-light;
+  margin-bottom: 1rem;
+}
+
+.text-justify {
+  text-align: justify;
+}
+
+.text-color {
+  color: $primary-color;
+}
+.section-main__title{
+  font-size: 2rem !important;
+}
+// ============================================================================
+// BUTTONS
+// ============================================================================
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  text-decoration: none;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+  font-size: 0.95rem;
+
+  @include respond-to(xs) {
+    padding: 0.65rem 1.25rem;
+    font-size: 0.9rem;
+  }
+}
+
+.btn-primary {
+  background-color: $primary-color;
+  color: white;
+
+  &:hover {
+    background-color: darken($primary-color, 10%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba($primary-color, 0.3);
+  }
+}
+
+.btn-secondary {
+  border: 1px solid $primary-color;
+  color: $primary-color;
+  background: transparent;
+
+  &:hover {
+    background: $primary-color;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba($primary-color, 0.2);
+  }
+}
+
+// ============================================================================
+// SECTION PRINCIPALE
+// ============================================================================
+.section-main {
+  padding: 4rem 0;
+  background: $bg-white;
+
+
+  @include respond-to(md) {
+    padding: 3rem 0;
+    margin: 2rem 0;
+  }
+
+  @include respond-to(sm) {
+    padding: 2rem 0;
+    margin: 1.5rem 0;
+  }
+
+  &__content {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+
+    @include respond-to(lg) {
+      gap: 2rem;
+    }
+
+    @include respond-to(md) {
+      flex-direction: column;
+      text-align: center;
+      gap: 2rem;
+    }
+  }
+
+  &__text {
+    flex: 1;
+
+    @include respond-to(md) {
+      order: 1;
+    }
+  }
+
+  &__image {
+    flex: 1;
+    
+    @include respond-to(md) {
+      order: 0;
+      width: 100%;
+    }
+  }
+
+  &__subtitle {
+    text-transform: uppercase;
+    color: $primary-color;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+
+    @include respond-to(xs) {
+      font-size: 0.85rem;
+    }
+  }
+
+  &__title {
+    font-size: $h1-size;
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+    line-height: 1.1;
+
+    @include respond-to(lg) {
+      font-size: 2.25rem;
+    }
+
+    @include respond-to(md) {
+      font-size: 2rem;
+    }
+
+    @include respond-to(sm) {
+      font-size: 1.75rem;
+    }
+
+    @include respond-to(xs) {
+      font-size: 1.5rem;
+    }
+  }
+
+  &__description {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+    color: $text-light;
+
+    @include respond-to(sm) {
+      font-size: 1rem;
+    }
+  }
+
+  &__img {
+    width: 100%;
+    height: auto;
+    border-radius: $border-radius;
+    box-shadow: $shadow;
+  }
+}
+
+// ============================================================================
+// SECTION FOURNISSEURS
+// ============================================================================
+.suppliers-section {
+  padding: 3rem 0;
+  background: $bg-white;
+  border-bottom: 1px solid #e9ecef;
+
+  @include respond-to(md) {
+    padding: 2rem 0;
+  }
+
+  .suppliers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 1.5rem;
+    align-items: center;
+    justify-items: center;
+
+    @include respond-to(lg) {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    @include respond-to(md) {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    @include respond-to(sm) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include respond-to(xs) {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+    }
+  }
+
+  .supplier-item {
+    @include flex-center;
+    padding: 1rem;
+
+    @include respond-to(xs) {
+      padding: 0.5rem;
+    }
+  }
+
+  .supplier-logo {
+    max-height: 50px;
+    width: 100%;
+    object-fit: contain;
+    opacity: 0.7;
+    transition: all 0.3s ease;
+
+    &:hover {
+      opacity: 1;
+      transform: scale(1.05);
+    }
+
+    @include respond-to(sm) {
+      max-height: 40px;
+    }
+
+    @include respond-to(xs) {
+      max-height: 35px;
+    }
+  }
+}
+
+// ============================================================================
+// SECTION FEATURES
+// ============================================================================
+.features-section {
+  padding: 5rem 0;
+  background: $bg-light;
+
+  @include respond-to(md) {
+    padding: 3rem 0;
+  }
+
+  @include respond-to(sm) {
+    padding: 2rem 0;
+  }
+
+  .features-header {
+    text-align: center;
+    margin-bottom: 4rem;
+
+    @include respond-to(md) {
+      margin-bottom: 3rem;
+    }
+  }
+
+  .features-title {
+    font-size: $h2-size;
+    margin-bottom: 1.5rem;
+
+    @include respond-to(md) {
+      font-size: 1.75rem;
+    }
+
+    @include respond-to(sm) {
+      font-size: 1.5rem;
+    }
+  }
+
+  .features-subtitle {
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto 2rem;
+    color: $text-light;
+
+    @include respond-to(sm) {
+      font-size: 1rem;
+    }
+  }
+
+  .features-grid {
+    @include grid(3, 2rem);
+
+    @include respond-to(lg) {
+      @include grid(2, 1.5rem);
+    }
+
+    @include respond-to(md) {
+      @include grid(1, 1.5rem);
+      max-width: 500px;
+      margin: 0 auto;
+    }
+  }
+
+  .feature-card {
+    background: $bg-white;
+    border-radius: $border-radius;
+    box-shadow: $shadow;
+    overflow: hidden;
+    transition: all 0.3s ease;
+
+    &:hover {
+      transform: translateY(-8px);
+      box-shadow: $shadow-hover;
+    }
+  }
+
+  .card-content {
+    padding: 2.5rem 2rem;
+    text-align: center;
+    height: 100%;
+
+    @include respond-to(sm) {
+      padding: 2rem 1.5rem;
+    }
+  }
+
+  .card-icon {
+    margin-bottom: 1.5rem;
+
+    i {
+      font-size: 3rem;
+      color: $primary-color;
+
+      @include respond-to(sm) {
+        font-size: 2.5rem;
+      }
+    }
+  }
+
+  .card-title {
+    font-size: $h4-size;
+    margin-bottom: 1rem;
+    color: $text-dark;
+
+    @include respond-to(sm) {
+      font-size: $h5-size;
+    }
+  }
+
+  .card-text {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: $text-light;
+  }
+}
+
+// ============================================================================
+// SECTION PRODUITS
+// ============================================================================
+.products-section {
+  padding: 5rem 0;
+  background: $bg-white;
+
+  @include respond-to(md) {
+    padding: 3rem 0;
+  }
+
+  .products-header {
+    text-align: center;
+    margin-bottom: 4rem;
+
+    @include respond-to(md) {
+      margin-bottom: 3rem;
+    }
+  }
+
+  .products-subtitle {
+    color: $primary-color;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .products-title {
+    font-size: 2.3rem;
+    font-weight: $heading-font-weight;
+
+    @include respond-to(md) {
+      font-size: 2rem;
+    }
+
+    @include respond-to(sm) {
+      font-size: 1.75rem;
+    }
+  }
+
+  .products-content {
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+
+    @include respond-to(lg) {
+      gap: 3rem;
+    }
+
+    @include respond-to(md) {
+      flex-direction: column;
+      gap: 2rem;
+    }
+  }
+
+  .products-carousel {
+    flex: 1;
+  }
+
+  .products-text {
+    flex: 1;
+
+    p {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: $text-light;
+      text-align: justify;
+    }
+  }
+
+  .custom-carousel {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    overflow: hidden;
+    border-radius: $border-radius;
+    box-shadow: $shadow;
+
+    @include respond-to(lg) {
+      height: 350px;
+    }
+
+    @include respond-to(md) {
+      height: 300px;
+    }
+
+    @include respond-to(sm) {
+      height: 250px;
+    }
+
+    .carousel-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .carousel-control {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0, 0, 0, 0.6);
+      color: #fff;
+      border: none;
+      padding: 1rem;
+      font-size: 1.5rem;
+      cursor: pointer;
+      border-radius: 50%;
+      z-index: 2;
+      transition: background 0.3s ease;
+
+      &:hover {
+        background: rgba(0, 0, 0, 0.8);
+      }
+
+      &.prev {
+        left: 1rem;
+      }
+
+      &.next {
+        right: 1rem;
+      }
+
+      @include respond-to(sm) {
+        padding: 0.75rem;
+        font-size: 1.25rem;
+      }
+    }
+
+    .carousel-indicators {
+      display: flex;
+      justify-content: center;
+      position: absolute;
+      bottom: 1rem;
+      left: 0;
+      right: 0;
+      z-index: 2;
+
+      button {
+        width: 12px;
+        height: 12px;
+        margin: 0 4px;
+        border-radius: 50%;
+        border: none;
+        background-color: rgba(255, 255, 255, 0.5);
+        cursor: pointer;
+        transition: background 0.3s;
+
+        &.active {
+          background-color: $primary-color;
+        }
+
+        @include respond-to(sm) {
+          width: 10px;
+          height: 10px;
+        }
+      }
+    }
+  }
+}
+
+// ============================================================================
+// SECTION SERVICES
+// ============================================================================
+.services-section {
+  padding: 5rem 0;
+  background: $bg-white;
+
+  @include respond-to(md) {
+    padding: 3rem 0;
+  }
+
+  .services-header {
+    text-align: center;
+    margin-bottom: 4rem;
+
+    @include respond-to(md) {
+      margin-bottom: 3rem;
+    }
+  }
+
+  .services-subtitle {
+    color: $primary-color;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .services-title {
+    font-size: 2.3rem;
+    font-weight: $heading-font-weight;
+
+    @include respond-to(md) {
+      font-size: 2rem;
+    }
+
+    @include respond-to(sm) {
+      font-size: 1.75rem;
+    }
+  }
+
+  .services-grid {
+    @include grid(3, 2rem);
+
+    @include respond-to(lg) {
+      @include grid(2, 1.5rem);
+    }
+
+    @include respond-to(md) {
+      @include grid(1, 1.5rem);
+      max-width: 500px;
+      margin: 0 auto;
+    }
+  }
+
+  .service-card {
+    background: $bg-white;
+    border-radius: $border-radius;
+    box-shadow: $shadow;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+
+    &:hover {
+      transform: translateY(-8px);
+      box-shadow: $shadow-hover;
+    }
+  }
+
+  .service-image {
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+
+    @include respond-to(lg) {
+      height: 220px;
+    }
+
+    @include respond-to(md) {
+      height: 250px;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    &:hover img {
+      transform: scale(1.05);
+    }
+  }
+
+  .service-content {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+
+    @include respond-to(sm) {
+      padding: 1.5rem;
+    }
+  }
+
+  .service-card-title {
+    font-size: $h4-size;
+    margin-bottom: 1rem;
+
+    a {
+      color: $text-dark;
+      text-decoration: none;
+      transition: color 0.3s ease;
+
+      &:hover {
+        color: $primary-color;
+      }
+    }
+
+    @include respond-to(sm) {
+      font-size: $h5-size;
+    }
+  }
+
+  .service-card-text {
+    font-size: 0.95rem;
+    color: $text-light;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    flex-grow: 1;
+  }
+
+  .service-link {
+    margin-top: auto;
+  }
+}
+
+// ============================================================================
+// RESPONSIVE UTILITIES
+// ============================================================================
+.hidden-mobile {
+  @include respond-to(md) {
+    display: none !important;
+  }
+}
+
+.visible-mobile {
+  display: none !important;
+  
+  @include respond-to(md) {
+    display: block !important;
+  }
+}
+
+.text-center-mobile {
+  @include respond-to(md) {
+    text-align: center !important;
+  }
+}
+
+// ============================================================================
+// ANIMATIONS
+// ============================================================================
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+// ============================================================================
+// PRINT STYLES
+// ============================================================================
+@media print {
+  .btn {
+    display: none !important;
+  }
+  
+  .suppliers-section {
+    page-break-after: always;
+  }
+  
+  .features-grid,
+  .services-grid {
+    break-inside: avoid;
+  }
+}

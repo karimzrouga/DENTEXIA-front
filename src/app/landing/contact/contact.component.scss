@@ -1,0 +1,270 @@
+// ==============================
+//  Variables
+// ==============================
+$primary-color: #0099a8;
+$secondary-color: #333;
+$text-color: #666;
+$background-light: #fff;
+$border-radius: 12px;
+$shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+$transition: all 0.3s ease;
+
+// ==============================
+//  Mixins
+// ==============================
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin card-style {
+  background: $background-light;
+  border-radius: $border-radius;
+  box-shadow: $shadow;
+  transition: $transition;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.1);
+  }
+}
+
+@mixin input-style {
+  border-radius: $border-radius;
+  border: 1px solid #ddd;
+  padding: 12px 15px;
+  font-size: 0.95rem;
+  transition: $transition;
+
+  &:focus {
+    border-color: $primary-color;
+    box-shadow: 0 0 5px rgba($primary-color, 0.2);
+    outline: none;
+  }
+}
+
+// ==============================
+//  Base / Global
+// ==============================
+.site-content {
+  font-family: "Roboto", sans-serif;
+  background: #fafafa;
+  color: $text-color;
+  line-height: 1.6;
+}
+
+// ==============================
+//  En-tête de section
+// ==============================
+.contact-top {
+  .heading {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: $primary-color;
+    margin-bottom: 0.5rem;
+  }
+
+  .title-heading {
+    font-size: 1.6rem;
+    font-weight: 500;
+    color: $secondary-color;
+    line-height: 1.4;
+  }
+}
+
+// ==============================
+//  Cartes d’information
+// ==============================
+.fl-icon-box {
+  @include card-style;
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-height: 260px;
+  max-width: 340px;
+  margin: 0 auto;
+
+  .icon-wrap {
+    font-size: 3rem;
+    color: $primary-color;
+    margin-bottom: 1rem;
+    transition: transform 0.3s ease, color 0.3s ease;
+  }
+
+  h4 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: $secondary-color;
+    margin-bottom: 0.75rem;
+  }
+
+  .sub-box {
+    font-size: 0.95rem;
+    color: $text-color;
+    line-height: 1.6;
+  }
+
+  &:hover {
+    .icon-wrap {
+      transform: scale(1.1);
+      color: darken($primary-color, 8%);
+    }
+  }
+}
+
+// ==============================
+// Carte Google Maps
+// ==============================
+.box-map-contact {
+  iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 350px;
+    border: 0;
+    border-radius: $border-radius;
+    box-shadow: $shadow;
+  }
+}
+
+// ==============================
+//  Formulaire de contact
+// ==============================
+.box-form-contact {
+  @include card-style;
+  padding: 2.5rem;
+
+  .form-control {
+    @include input-style;
+    margin-bottom: 1rem;
+  }
+
+  textarea.form-control {
+    resize: vertical;
+    min-height: 150px;
+  }
+
+  .btn-submit {
+    background: $primary-color;
+    border: none;
+    padding: 0.75rem 2rem;
+    border-radius: $border-radius;
+    font-size: 1rem;
+    color: #fff;
+    font-weight: 600;
+    transition: $transition;
+
+    &:hover {
+      background: darken($primary-color, 10%);
+      transform: translateY(-2px);
+    }
+  }
+}
+
+// ==============================
+// Section Contact (map + form)
+// ==============================
+.contact-bot {
+  margin-top: 3rem;
+
+  .row {
+    align-items: stretch;
+  }
+
+  .box-map-contact,
+  .box-form-contact {
+    height: 100%;
+  }
+
+  .box-map-contact iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 400px;
+  }
+}
+
+// ==============================
+//  Responsive Design
+// ==============================
+@media (max-width: 1200px) {
+  .fl-icon-box {
+    min-height: 240px;
+    max-width: 320px;
+  }
+}
+
+@media (max-width: 992px) {
+  .contact-top .title-heading {
+    font-size: 1.4rem;
+  }
+
+  .fl-icon-box {
+    padding: 1.75rem 1.25rem;
+    min-height: 220px;
+    max-width: 300px;
+
+    .icon-wrap {
+      font-size: 2.75rem;
+    }
+  }
+
+  .box-form-contact {
+    padding: 2rem 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .contact-top .title-heading {
+    font-size: 1.3rem;
+  }
+
+  .box-map-contact iframe {
+    min-height: 300px;
+    margin-bottom: 2rem;
+  }
+
+  .fl-icon-box {
+    padding: 1.5rem 1rem;
+    max-width: 260px;
+
+    .icon-wrap {
+      font-size: 2.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    h4 {
+      font-size: 1.1rem;
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .contact-top .title-heading {
+    font-size: 1.2rem;
+  }
+
+  .box-form-contact {
+    padding: 1.5rem 1rem;
+  }
+
+  .fl-icon-box {
+    padding: 1.25rem 0.75rem;
+    max-width: 230px;
+
+    .icon-wrap {
+      font-size: 2.25rem;
+    }
+
+    h4 {
+      font-size: 1rem;
+    }
+
+    .sub-box {
+      font-size: 0.9rem;
+    }
+  }
+}

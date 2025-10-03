@@ -1,0 +1,98 @@
+<section class="auth-page-wrapper min-vh-100 d-flex align-items-center justify-content-center py-3">
+  <div class="card shadow-lg border-0" style="max-width: 900px; width: 90%;">
+    <div class="row g-0 align-items-stretch">
+
+      <!-- Bloc image + texte -->
+      <div class="col-md-6 d-none d-md-block position-relative">
+        <img src="assets/landing/dispersion.avif" alt="DropYourSmile"
+          class="img-fluid h-100 w-100 object-fit-cover rounded-start">
+
+        <!-- Texte superposé -->
+        <div class="position-absolute bottom-0 start-0 w-100 p-3" style="background: rgba(0,0,0,0.5);">
+          <h6 class="text-white mb-1">"Dentexia révolutionne le monde du design dentaire"</h6>
+          <p class="text-white mb-0 small">Simon Hebrard</p>
+          <p class="text-white mb-0 small">Laboratoire de prothèses dentaires</p>
+          <p class="text-white mb-0 small">Toulouse</p>
+        </div>
+      </div>
+
+      <!-- Formulaire d'inscription -->
+      <div class="col-md-6 d-flex align-items-center">
+        <div class="card-body p-4 p-md-4 w-100">
+          <div class="text-center mb-3">
+            <a routerLink="/"><img src="assets/landing/image/LogoDark.png" alt="DENTEXIA Logo" height="50" /></a>
+            <h5 class="h4">Créer un compte</h5>
+            <p class="text-muted small">Bienvenue sur Dentexia.</p>
+          </div>
+
+          <form [formGroup]="signupForm" (ngSubmit)="onSubmit()" novalidate>
+            <!-- Email -->
+            <div class="mb-3">
+              <label for="useremail" class="form-label small">Email <span class="text-danger">*</span></label>
+              <input type="email" class="form-control form-control-sm" id="useremail" placeholder="Entrez votre email"
+                formControlName="email" [ngClass]="{ 'is-invalid': submitted && f['email'].errors }" required>
+              <div class="invalid-feedback">Veuillez saisir un email</div>
+            </div>
+
+            <!-- Nom d'utilisateur -->
+            <div class="mb-3">
+              <label for="username" class="form-label small">Nom d'utilisateur <span
+                  class="text-danger">*</span></label>
+              <input type="text" class="form-control form-control-sm" id="username" placeholder="Entrez votre nom"
+                formControlName="name" [ngClass]="{ 'is-invalid': submitted && f['name'].errors }" required>
+              <div class="invalid-feedback">Veuillez saisir un nom d'utilisateur</div>
+            </div>
+
+            <!-- Mot de passe -->
+            <div class="mb-3">
+              <label for="password-input" class="form-label small">Mot de passe <span
+                  class="text-danger">*</span></label>
+              <div class="position-relative auth-pass-inputgroup">
+                <input [type]="fieldTextType ? 'text' : 'password'" class="form-control form-control-sm pe-5"
+                  placeholder="Entrez votre mot de passe" id="password-input" formControlName="password"
+                  [ngClass]="{ 'is-invalid': submitted && f['password'].errors }" required>
+                <button class="btn btn-link position-absolute end-0 top-0 text-muted p-1" type="button"
+                  (click)="toggleFieldTextType()">
+                  <i class="ri-eye-fill align-middle"
+                    [ngClass]="{'mdi-eye-off-outline': !fieldTextType, 'mdi-eye-outline': fieldTextType}">
+                  </i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Conditions 
+            <div class="mb-3">
+              <p class="mb-0 small text-muted fst-italic">
+                En vous inscrivant, vous acceptez les
+                <a routerLink="/pages/term-conditions" class="text-primary text-decoration-underline fst-normal">Conditions d'utilisation</a> de 
+              </p>
+            </div>-->
+
+            <!-- Bouton d'inscription -->
+            <div class="mt-3">
+              <button class="btn btn-primary btn-sm w-100" type="submit">S'inscrire</button>
+            </div>
+
+            <!-- Réseaux sociaux -->
+            <div class="mt-3 text-center">
+              <!-- Google -->
+              <div class="mt-3 pt-2 text-center">
+                <button type="button" class="btn btn-light btn-sm w-100">
+                  <i class="ri-google-fill fa-google "></i>
+                  S'inscrire avec Google
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <div class="text-center mt-3">
+            <p class="mb-0 small">Vous avez déjà un compte ?
+              <a routerLink="/auth/login" class="text-primary text-decoration-underline">Se connecter</a>
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- row -->
+  </div><!-- card -->
+</section>

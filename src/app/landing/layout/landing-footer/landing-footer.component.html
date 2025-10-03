@@ -1,0 +1,84 @@
+<footer id="footer">
+    <div class="container">
+
+        <div class="row">
+            <div class="themesflat-spacer clearfix" data-desktop="95" data-mobile="95" data-smobile="25">
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12">
+                <div class="box-list-footer">
+                    <div class="box-list box-contact">
+                        <div class="title-footer text-color-white">Contact </div>
+                        <ul class="one-half first">
+                            <li>
+                                <span><i class="fas fa-map-marker-alt flat-icon-footer "></i></span>
+                                <span>France, 3269 rue xyz.</span>
+                            </li>
+                            <li>
+                                <span><i class="fa fa-phone-alt flat-icon-footer"></i></span>
+                                <span><a href="tel:0123456789">+33 000 123 9101</a></span>
+                            </li>
+                            <li>
+                                <span><i class="fas fa-envelope flat-icon-footer"></i></span>
+                                <span>
+                                    <a [attr.href]="'mailto:test2014@gmail.com'">test2014</a>
+                                </span>
+                            </li>
+
+                        </ul><!-- /.one-half -->
+                    </div><!-- /.widget-services -->
+
+                    <div class="box-list box-useful">
+                        <div class="title-footer text-color-white"><a>DENTEXIA</a></div>
+                        <ul class="one-half first">
+                            <li><a routerLink="/" title="Accueil"><span><i class="fa fa-square"></i></span>Home</a></li>
+                            <li><a routerLink="services" title="Services"><span><i
+                                            class="fa fa-square"></i></span>Services</a>
+                            </li>
+                            <li><a routerLink="design-dentaire" title="Design Dentaire"><span><i
+                                            class="fa fa-square"></i></span>Design
+                                    Dentaire</a></li>
+                            <li><a routerLink="contact" title="Contact"><span><i
+                                            class="fa fa-square"></i></span>Contact</a>
+                            </li>
+                        </ul><!-- /.one-half -->
+                    </div><!-- /.widget-services -->
+
+
+                    <div class="box-list box-services ">
+                        <div class="title-footer text-color-white"><a>Services</a></div>
+                        <ul class="one-half first">
+                            <li><a routerLink="services" title="Design Dentaire"><span><i
+                                            class="fa fa-square"></i></span>Design
+                                    Dentaire</a></li>
+                            <li><a routerLink="services" title="Fabrication"><span><i
+                                            class="fa fa-square"></i></span>Fabrication</a>
+                            </li>
+                            <li><a routerLink="services" title="Stellite"><span><i
+                                            class="fa fa-square"></i></span>Stellite</a>
+                            </li>
+
+                        </ul><!-- /.one-half -->
+                    </div><!-- /.widget-services -->
+
+
+                </div><!-- /widget-box -->
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="themesflat-spacer clearfix" data-desktop="95" data-mobile="50" data-smobile="40">
+            </div>
+        </div>
+    </div>
+    <div class="center">
+        <p class="text-color-white">© DENTEXIA 2025 – Tous droits réservés – Designed by DENTEXIA </p>
+    </div>
+</footer>
+
+<div class="button-go-top" *ngIf="showGoTop">
+    <a href="#" (click)="scrollToTop(); $event.preventDefault()" class="go-top">
+        <i class="bx bx-up-arrow-alt"></i>
+    </a>
+</div>
