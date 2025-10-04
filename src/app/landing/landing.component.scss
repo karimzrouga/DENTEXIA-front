@@ -1,59 +1,3 @@
-/* Loader overlay plein écran */
-.loading-overlay {
-  position: fixed;
-  inset: 0;
-  background: linear-gradient(135deg, #f8f9fa, #e9ecef);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1050;
-  animation: fadeIn 0.4s ease-in-out;
-}
-.custom-spinner {
-  color: #33B9CB;       /* Spinner avec ta couleur */
-  border-width: 0.25em; /* optionnel : épaisseur */
-  width: 2.8rem;          /* optionnel : taille */
-  height: 2.8rem;
-}
-
-.loading-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-/* Logo animé */
-.loading-logo {
-  width: 120px;  /* taille ajustable */
-  height: auto;
-  animation: pulse 1.2s infinite alternate;
-}
-
-/* Fade animation for main content */
-.fade-in {
-  animation: fadeIn 0.6s ease-in-out;
-}
-
-/* Carousel image */
-.carousel-img {
-  max-height: 400px;
-  object-fit: cover;
-  border-radius: 1rem;
-}
-
-/* Animations */
-@keyframes pulse {
-  from { transform: scale(1); opacity: 0.7; }
-  to { transform: scale(1.1); opacity: 1; }
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-
-
 // ============================================================================
 // VARIABLES
 // ============================================================================
@@ -215,6 +159,7 @@ p {
 .section-main__title{
   font-size: 2rem !important;
 }
+
 // ============================================================================
 // BUTTONS
 // ============================================================================
@@ -288,7 +233,7 @@ p {
     }
 
     @include respond-to(md) {
-      flex-direction: column;
+      flex-direction: column-reverse;
       text-align: center;
       gap: 2rem;
     }
@@ -474,7 +419,7 @@ p {
 
   .features-subtitle {
     font-size: 1.1rem;
-    max-width: 600px;
+    max-width: 900px;
     margin: 0 auto 2rem;
     color: $text-light;
 
@@ -534,7 +479,7 @@ p {
   }
 
   .card-title {
-    font-size: $h4-size;
+    font-size: $h6-size;
     margin-bottom: 1rem;
     color: $text-dark;
 
@@ -821,7 +766,7 @@ p {
   }
 
   .service-card-title {
-    font-size: $h4-size;
+    font-size: $h6-size;
     margin-bottom: 1rem;
 
     a {

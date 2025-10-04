@@ -12,9 +12,14 @@ export class ArticleService {
   private apiUrl = `${GlobalComponent.API_URL}articles`;
 
   constructor(private http: HttpClient) { }
-
+  getArticlesDesgin(): Observable<Article[]> {
+    return this.http.get<Article[]>(this.apiUrl + "/desgin");
+  }
   getArticlesHome(): Observable<Article[]> {
     return this.http.get<Article[]>(this.apiUrl + "/home");
+  }
+  getArticlesService(): Observable<Article[]> {
+    return this.http.get<Article[]>(this.apiUrl + "/service");
   }
 
 
@@ -37,8 +42,8 @@ export class ArticleService {
     return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
 
-  deleteImage(imageId: number): Observable<void> {
-    return this.http.delete<void>(`${this.apiUrl}/img/${imageId}`);
+  deleteImage(filename: string, id: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}/img/${filename}`);
   }
 
 }

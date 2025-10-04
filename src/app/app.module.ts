@@ -20,7 +20,8 @@ import { LandingModule } from './landing/landing.module';
 @NgModule({
   declarations: [
     AppComponent,
-    AuthlayoutComponent
+    AuthlayoutComponent,
+
   ],
   imports: [
     LandingModule,

@@ -2,12 +2,15 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 
 const routes: Routes = [
- 
-  
+
+
   {
-    path: '', loadChildren: () => import('./setting/setting.module').then(m => m.SettingModule)
+    path: 'setting', loadChildren: () => import('./setting/setting.module').then(m => m.SettingModule)
   },
- 
+
+
+
+
 ];
 
 @NgModule({

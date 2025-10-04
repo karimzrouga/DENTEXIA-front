@@ -1,4 +1,3 @@
-import { Media } from "./Media";
 import { Section } from "./Section";
 
 export interface Article {
@@ -6,7 +5,7 @@ export interface Article {
   titre: string;
   soustitre: string;
   description: string;
-  media: Media [];       
+  media: string [];       
   type: Section;         
   dateCreated: string;   
   lastUpdated: string;   

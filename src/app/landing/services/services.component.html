@@ -16,17 +16,20 @@
                   </h3>
                 </div>
                 <!-- Services -->
-                <div *ngFor="let service of services" class="col-custom col-lg-4-custom col-md-6-custom col-sm-12-custom">
+                <div *ngFor="let service of services"
+                  class="col-custom col-lg-4-custom col-md-6-custom col-sm-12-custom">
                   <div class="box-item wow fadeInUp">
                     <!-- Image -->
                     <div class="img">
-                      <img [src]="service.url" [alt]="service.title" class="img-fluid-custom" />
+                      <img [src]="'assets/landing/' + service.media[0]" [alt]="service.media[0]"
+                        class="img-fluid-custom" />
+
                     </div>
 
                     <!-- Texte -->
                     <div class="box-wrap">
                       <div class="title">
-                        <a href="service-details.html">{{ service.title }}</a>
+                        <a href="service-details.html">{{ service.titre }}</a>
                       </div>
                       <p class="pdt-10 text-color-title-sidebar">
                         {{ service.description }}
@@ -57,7 +60,8 @@
                         <div class="title-heading">
                           FAQ
                         </div>
-                        <p>Retrouvez les réponses aux questions fréquentes sur nos services de design et fabrication numérique.</p>
+                        <p>Retrouvez les réponses aux questions fréquentes sur nos services de design et fabrication
+                          numérique.</p>
                         <div class="themesflat-spacer clearfix" data-desktop="50" data-mobile="50" data-smobile="50">
                         </div>
                       </div>

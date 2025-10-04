@@ -10,9 +10,10 @@ import { LandingComponent } from './landing/landing.component';
 const routes: Routes = [
 
   { path: '',component: LandingComponent, loadChildren: () => import('./landing/landing.module').then(m => m.LandingModule) },
-  { path: 'dash', component: LayoutComponent, loadChildren: () => import('./pages/pages.module').then(m => m.PagesModule), }, //canActivate: [AuthGuard] 
+ { path: 'dash', component: LayoutComponent, loadChildren: () => import('./pages/pages.module').then(m => m.PagesModule), }, 
+//canActivate: [AuthGuard] 
 
-  { path: 'pages', component: AuthlayoutComponent, loadChildren: () => import('./extraspages/extraspages.module').then(m => m.ExtraspagesModule) },
+ // { path: 'pages', component: AuthlayoutComponent, loadChildren: () => import('./extraspages/extraspages.module').then(m => m.ExtraspagesModule) },
 
   { path: 'auth', component: AuthlayoutComponent, loadChildren: () => import('./account/account.module').then(m => m.AccountModule) },
 

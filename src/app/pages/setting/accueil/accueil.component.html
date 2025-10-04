@@ -189,8 +189,7 @@
                         <div class="col-12 col-md-5">
                             <div class="card border-0 shadow-sm rounded-3 text-center position-relative">
 
-                                <img [src]="Intropreview || 'assets/landing/image.jpg'" alt="Aperçu"
-                                    class="img-fluid rounded-3 shadow-sm"
+                                <img [src]="Intropreview" alt="Aperçu" class="img-fluid rounded-3 shadow-sm"
                                     style="max-height: 220px; object-fit: cover;" />
 
                                 <!-- Upload visible seulement en mode édition -->
@@ -277,13 +276,8 @@
                             <div class="row g-3">
                                 <div class="col-6" *ngFor="let img of produitArticle?.media; let i = index">
                                     <div class="card border-0 shadow-sm position-relative">
-
-                                        <!-- Image -->
-                                        <img [src]="getImageSrc(img) || 'assets/placeholder.png'"
-                                            class="img-fluid rounded" [alt]="img?.fileName"
+                                        <img [src]="'assets/landing/' + img" class="img-fluid rounded"
                                             style="height: 140px; object-fit: cover;">
-
-                                        <!-- Bouton Supprimer visible seulement en mode édition -->
                                         <button *ngIf="isProduitEditMode" type="button"
                                             class="btn btn-sm btn-danger rounded-circle shadow position-absolute top-0 end-0 m-2 d-flex align-items-center justify-content-center"
                                             style="width: 32px; height: 32px;" (click)="ConfirmremoveImage(i)">
@@ -292,16 +286,31 @@
                                     </div>
                                 </div>
 
+                                <!-- Images ajoutées avant sauvegarde -->
+                                <div class="col-6" *ngFor="let img of newMediaPreview; let i = index">
+                                    <div class="card border-0 shadow-sm position-relative">
+                                        <img [src]="img" class="img-fluid rounded"
+                                            style="height: 140px; object-fit: cover;">
+                                        <button *ngIf="isProduitEditMode" type="button"
+                                            class="btn btn-sm btn-danger rounded-circle shadow position-absolute top-0 end-0 m-2 d-flex align-items-center justify-content-center"
+                                            style="width: 32px; height: 32px;" (click)="removeNewImage(i)">
+                                            <i class="bi bi-x-lg"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+
                                 <!-- Bouton Ajouter si < 6 (uniquement en mode édition) -->
-                                <div class="col-6 d-flex" *ngIf="isProduitEditMode && produitArticle.media.length < 6">
+                                <div class="col-6 d-flex"
+                                    *ngIf="isProduitEditMode && ((produitArticle.media?.length || 0) + (newMediaPreview?.length || 0) < 6)">
                                     <label
-                                        class="w-100 h-100 d-flex flex-column justify-content-center align-items-center border border-dashed rounded shadow-sm cursor-pointer"
-                                        style="cursor: pointer;">
+                                        class="w-100 h-100 d-flex flex-column justify-content-center align-items-center border border-dashed rounded shadow-sm cursor-pointer">
                                         <i class="bi bi-plus-lg fs-2 text-muted"></i>
                                         <span class="small text-muted">Ajouter</span>
                                         <input type="file" class="d-none" accept="image/*" (change)="addImage($event)">
                                     </label>
                                 </div>
+
                             </div>
                         </div>
                         <!-- end col -->
@@ -375,7 +384,6 @@
                         <thead>
                             <tr>
                                 <th class="Titre">Titre</th>
-                                <th class="Soustitre">Soustitre</th>
                                 <th class="Description">Description</th>
                                 <th>Actions</th>
                             </tr>
@@ -384,7 +392,6 @@
                             <ng-container *ngFor="let data of articles; let i = index">
                                 <tr>
                                     <td class="titre">{{ data.titre}}</td>
-                                    <td class="soustitre">{{ data.soustitre}}</td>
                                     <td class="truncated-text">{{ data.description}}</td>
                                     <td>
                                         <div dropdown class="dropdown">
@@ -463,7 +470,6 @@
                 <div class="d-flex gap-3 align-items-center mb-3">
                     <div class="flex-grow-1">
                         <h5 class="fs-lg">{{ articlesDetail.titre }}</h5>
-                        <p class="text-muted mb-0">{{ articlesDetail.soustitre }}</p>
                     </div>
                 </div>
 
@@ -491,8 +497,8 @@
                             <td>
                                 <ng-container *ngIf="articlesDetail.media?.length; else noMedia">
                                     <div class="d-flex flex-wrap gap-2">
-                                        <img *ngFor="let m of articlesDetail.media"
-                                            [src]="getImageSrc(m) || 'assets/placeholder.png'" [alt]="m.fileName"
+                                        <img *ngFor="let img of articlesDetail.media"
+                                            [src]="'assets/landing/' + img" [alt]="img"
                                             class="img-fluid rounded" style="height: 140px; object-fit: cover;">
                                     </div>
                                 </ng-container>

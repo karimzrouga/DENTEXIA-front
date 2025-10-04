@@ -13,7 +13,6 @@ export class LandingComponent implements OnInit {
   introarticle!: Article;
   produitArticle!: Article;
   designArticles: Article[] = [];
-  isLoading = true;
   images = [
     'assets/landing/image3.jpg',
     'assets/landing/image4.jpg',
@@ -36,11 +35,9 @@ export class LandingComponent implements OnInit {
             this.designArticles.push(item)
           }
         }
-        this.isLoading = false;
       },
       error: (err) => {
         console.error('Erreur lors du chargement des articles', err);
-        this.isLoading = false;
       }
     });
   }
@@ -60,9 +57,6 @@ export class LandingComponent implements OnInit {
     }
   }
 
-  getImageSrc(media: any): string {
 
-    return `data:${media.fileType};base64,${media.data}`;
-  }
 
 }

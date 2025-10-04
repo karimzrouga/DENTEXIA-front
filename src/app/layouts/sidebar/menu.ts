@@ -21,19 +21,19 @@ export const MENU: MenuItem[] = [
         id: 31,
         label: 'Accueil',
         icon: 'ph-house',
-        link: 'accueil'
+        link: 'setting/acceuil'
       },
       {
         id: 32,
         label: 'Services',
         icon: 'ph-briefcase',
-        link: '/apps/services'
+        link: 'setting/service'
       },
       {
         id: 33,
         label: 'Design Dentaire',
         icon: 'ph-sparkle',
-        link: '/apps/design'
+        link: 'setting/design'
       }
     ]
   },

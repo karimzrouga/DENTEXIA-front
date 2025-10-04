@@ -14,11 +14,13 @@ import { NgPipesModule } from 'ngx-pipes';
 import { SimplebarAngularModule } from 'simplebar-angular';
 import { AccueilComponent } from './accueil/accueil.component';
 import { SettingRoutingModule } from './setting-routing.module';
+import { ServiceComponent } from './service/service.component';
+import { DesginComponent } from './desgin/desgin.component';
 
 
 @NgModule({
   declarations: [
-    AccueilComponent
+    AccueilComponent,ServiceComponent,DesginComponent
   ],
   imports: [
     CommonModule,

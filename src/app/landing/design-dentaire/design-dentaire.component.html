@@ -36,80 +36,20 @@
 
   <div class="cards-container">
     <div class="cards-grid">
-      <div class="card">
-        <div class="card-icon-wrapper">
-          <img src="assets/landing/tooth3.png" width="50" alt="Barre Dentaire Icon">
-        </div>
-        <h3 class="card-title">Couronne</h3>
-        <p class="card-text">
-          Restauration prothétique personnalisée utilisée pour recouvrir
-          et renforcer une dent endommagée.
-        </p>
-      </div>
 
-      <div class="card">
+      <div *ngFor="let item of design" class="card">
         <div class="card-icon-wrapper">
-          <img src="assets/landing/tooth3.png" width="50" alt="Barre Dentaire Icon">
+          <img [src]="'assets/landing/' + (item.media?.[0] || '')" width="50" alt="Barre Dentaire Icon">
         </div>
-        <h3 class="card-title">Facette</h3>
+        <h3 class="card-title">{{item.titre}}</h3>
         <p class="card-text">
-          Fine couche sur le versant vestibulaire
-          de la dent en céramique ou composite.
-        </p>
-      </div>
-
-      <div class="card">
-        <div class="card-icon-wrapper">
-          <img src="assets/landing/tooth3.png" width="50" alt="Barre Dentaire Icon">
-        </div>
-        <h3 class="card-title">Wax-Up</h3>
-        <p class="card-text">
-          Maquette 3D pour visualiser la forme,
-          la taille et la position des futures
-          restaurations dentaires.
-        </p>
-      </div>
-
-      <div class="card">
-        <div class="card-icon-wrapper">
-          <img src="assets/landing/tooth3.png" width="50" alt="Barre Dentaire Icon">
-        </div>
-        <h3 class="card-title">SSA</h3>
-        <p class="card-text">
-          Un "Sealing Socket Abutment" est un
-          pilier de cicatrisation anatomique et
-          personnalisé.
-        </p>
-      </div>
-
-      <div class="card">
-        <div class="card-icon-wrapper">
-          <img src="assets/landing/tooth3.png" width="50" alt="Barre Dentaire Icon">
-        </div>
-        <h3 class="card-title">Gouttière Bruxism</h3>
-        <p class="card-text">
-          Protection dentaire utilisée pour
-          traiter le bruxisme, qui survient
-          généralement pendant la nuit.
-        </p>
-      </div>
-
-      <div class="card">
-        <div class="card-icon-wrapper">
-          <img src="assets/landing/tooth3.png" width="50" alt="Barre Dentaire Icon">
-        </div>
-        <h3 class="card-title">Barre Dentaire</h3>
-        <p class="card-text">
-          Structure métallique pour fournir un
-          support solide à une prothèse ou une
-          overdenture.
-        </p>
+          {{item.description}}</p>
       </div>
     </div>
   </div>
 </section>
 
-    <!-- 
+<!-- 
 <section class="design-section py-5 text-center">
   <div class="container">
 

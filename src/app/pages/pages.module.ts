@@ -5,9 +5,10 @@ import { CommonModule } from '@angular/common';
 // page route
 import { PagesRoutingModule } from './pages-routing.module';
 import { SharedModule } from '../shared/shared.module';
+import { SettingComponent } from './setting/setting/setting.component';
 
 @NgModule({
-  declarations: [],
+  declarations: [SettingComponent],
   imports: [
     CommonModule,
     PagesRoutingModule,

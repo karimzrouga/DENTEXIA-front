@@ -48,6 +48,7 @@ export class AccueilComponent {
   files: File[] = []
   Intropreview: any
   previewUrl: string | ArrayBuffer | null = null;
+  newMediaPreview: string[] = [];
 
 
   constructor(
@@ -88,6 +89,7 @@ export class AccueilComponent {
       soustitre: ['', Validators.required],
       description: ['', Validators.required],
       type: [''],
+      media: []
     };
     this.IntroForm = this.fb.group(requiredFields);
     this.ProduitForm = this.fb.group({ ...requiredFields });
@@ -114,10 +116,6 @@ export class AccueilComponent {
       if (this.produitArticle) {
         this.ProduitForm.patchValue(this.produitArticle);
       }
-
-      const DesginData = this.articles.find(
-        item => item.type === Section.ACCUEIL_SECTION3
-      );
       this.articleslist = data.filter(item => item.type === Section.ACCUEIL_SECTION3);
       this.articles = data.filter(item => item.type === Section.ACCUEIL_SECTION3).slice(0, 10);
       this.articlesDetail = this.articles[0];
@@ -131,14 +129,10 @@ export class AccueilComponent {
     if (data) {
       this.IntroForm.patchValue(data);
     }
-    if (data.media?.length) {
-      const firstMedia = data.media[0];
-      const blob = this.base64ToBlob(firstMedia.data, firstMedia.fileType);
-      const file = new File([blob], firstMedia.fileName, { type: firstMedia.fileType });
-      // Générer un aperçu sûr
-      const url = URL.createObjectURL(file);
-      this.Intropreview = this.sanitizer.bypassSecurityTrustUrl(url);
-    }
+    const mediaArray = data?.media
+    this.Intropreview = mediaArray?.length > 0
+      ? 'assets/landing/' + mediaArray[0]
+      : 'assets/landing/image.jpg';
   }
 
 
@@ -216,6 +210,7 @@ export class AccueilComponent {
     }
     this.EditProduit(false);
     this.files = []
+    this.newMediaPreview = []
 
   }
   //remove image at index
@@ -228,8 +223,8 @@ export class AccueilComponent {
   removeImage() {
 
     const media = this.produitArticle.media[this.deleteId];
-    if (media.id) {
-      this.articleService.deleteImage(media.id).subscribe({
+    if (media) {
+      this.articleService.deleteImage(media, this.produitArticle.id).subscribe({
         next: () => {
           this.produitArticle.media.splice(this.deleteId, 1);
           this.toastr.success('Image supprimée avec succès', 'Succès');
@@ -249,24 +244,18 @@ export class AccueilComponent {
   }
 
 
-
+  removeNewImage(index: number) {
+    this.files.splice(index, 1);
+    this.newMediaPreview.splice(index, 1);
+  }
   addImage(event: any) {
     const file = event.target.files[0];
-    if (file && this.produitArticle.media.length < 6) {
+    if (file && (this.files.length + this.newMediaPreview.length) < 7) {
       const reader = new FileReader();
-
       reader.onload = (e: any) => {
-        const base64Data = e.target.result.split(',')[1];
-        const mediaObj = {
-          fileName: file.name,
-          fileType: file.type,
-          size: file.size,
-          data: base64Data
-        } as Media;
         this.files.push(file)
-        this.produitArticle.media.push(mediaObj);
+        this.newMediaPreview.push(e.target.result);
       };
-
       reader.readAsDataURL(file);
     }
   }
@@ -410,7 +399,6 @@ export class AccueilComponent {
       const lowercaseTerm = this.term.toLowerCase();
       this.articles = this.articleslist.filter((articles: any) =>
         articles.titre.toLowerCase().includes(lowercaseTerm) ||
-        articles.soustitre.toLowerCase().includes(lowercaseTerm) ||
         articles.description.toLowerCase().includes(lowercaseTerm)
       );
     } else {
