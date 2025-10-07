@@ -7,7 +7,12 @@ const routes: Routes = [
   {
     path: 'setting', loadChildren: () => import('./setting/setting.module').then(m => m.SettingModule)
   },
-
+  {
+    path: 'clients', loadChildren: () => import('./client/client.module').then(m => m.ClientModule)
+  },
+  {
+    path: 'commandes', loadChildren: () => import('./commande/commande.module').then(m => m.CommandeModule)
+  },
 
 
 

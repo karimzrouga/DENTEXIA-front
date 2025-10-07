@@ -24,15 +24,7 @@
                         </div>
                     </div>
 
-                    <div class="mb-3">
-                        <label for="soustitre-field" class="form-label">Sous-titre</label>
-                        <input type="text" id="soustitre-field" formControlName="soustitre" class="form-control"
-                            placeholder="Entrez le sous-titre" required>
-                        <div *ngIf="submitted && articlesForm.get('soustitre')?.invalid"
-                            class="alert alert-danger py-2">
-                            Le sous-titre est requis
-                        </div>
-                    </div>
+
 
                     <div class="mb-3">
                         <label for="description-field" class="form-label">Description</label>
@@ -497,9 +489,9 @@
                             <td>
                                 <ng-container *ngIf="articlesDetail.media?.length; else noMedia">
                                     <div class="d-flex flex-wrap gap-2">
-                                        <img *ngFor="let img of articlesDetail.media"
-                                            [src]="'assets/landing/' + img" [alt]="img"
-                                            class="img-fluid rounded" style="height: 140px; object-fit: cover;">
+                                        <img *ngFor="let img of articlesDetail.media" [src]="'assets/landing/' + img"
+                                            [alt]="img" class="img-fluid rounded"
+                                            style="height: 140px; object-fit: cover;">
                                     </div>
                                 </ng-container>
                                 <ng-template #noMedia>

@@ -2,16 +2,15 @@ import { Injectable } from '@angular/core';
 import { getFirebaseBackend } from '../../authUtils';
 import { User } from '../models/auth.models';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { map } from 'rxjs/operators';
-import { BehaviorSubject, Observable } from 'rxjs';
+import { BehaviorSubject, Observable, throwError } from 'rxjs';
 import { GlobalComponent } from "../../global-component";
 
-const AUTH_API = GlobalComponent.AUTH_API;
+const AUTH_API = GlobalComponent.API_URL + "auth/";
 
 const httpOptions = {
     headers: new HttpHeaders({ 'Content-Type': 'application/json' })
-  };
-  
+};
+
 
 @Injectable({ providedIn: 'root' })
 
@@ -20,36 +19,27 @@ const httpOptions = {
  */
 export class AuthenticationService {
 
+
     user!: User;
     currentUserValue: any;
 
     private currentUserSubject: BehaviorSubject<User>;
     // public currentUser: Observable<User>;
 
-    constructor(private http: HttpClient) {
+    constructor(private http: HttpClient,) {
         this.currentUserSubject = new BehaviorSubject<User>(JSON.parse(localStorage.getItem('currentUser')!));
         // this.currentUser = this.currentUserSubject.asObservable();
-     }
-
-    /**
-     * Performs the register
-     * @param email email
-     * @param password password
-     */
-    register(email: string, first_name: string, password: string) {        
-        // return getFirebaseBackend()!.registerUser(email, password).then((response: any) => {
-        //     const user = response;
-        //     return user;
-        // });
-
-        // Register Api
-        return this.http.post(AUTH_API + 'signup', {
-            email,
-            first_name,
-            password,
-          }, httpOptions);
     }
 
+
+    register(data: any) {
+
+        return this.http.post(AUTH_API + 'signup', data, httpOptions);
+    }
+    verify(data: any) {
+
+        return this.http.post(AUTH_API + 'verify', data, httpOptions);
+    }
     /**
      * Performs the auth
      * @param email email of user
@@ -64,7 +54,7 @@ export class AuthenticationService {
         return this.http.post(AUTH_API + 'signin', {
             email,
             password
-          }, httpOptions);
+        }, httpOptions);
     }
 
     /**
@@ -74,16 +64,24 @@ export class AuthenticationService {
         return getFirebaseBackend()!.getAuthenticatedUser();
     }
 
-    /**
-     * Logout the user
-     */
-    logout() {
-        // logout the user
-        // return getFirebaseBackend()!.logout();
-        localStorage.removeItem('currentUser');
-        localStorage.removeItem('token');
-        this.currentUserSubject.next(null!);
+    // auth.service.ts
+    async logout(): Promise<void> {
+        const token = localStorage.getItem('access_token');
+        const headers = { 'Authorization': `Bearer ${token}` };
+
+        try {
+            await this.http.post(AUTH_API + 'signout', {}, { headers }).toPromise();
+
+            // Nettoyage localStorage et état
+            localStorage.removeItem('currentUser');
+            this.clearTokens()
+            this.currentUserSubject.next(null!);
+        } catch (err) {
+            console.error('Logout error', err);
+        }
     }
+
+
 
     /**
      * Reset password
@@ -96,5 +94,46 @@ export class AuthenticationService {
         });
     }
 
+
+
+    refreshToken(): Observable<any> {
+        const refreshToken = this.getRefreshToken();
+        if (!refreshToken) return throwError(() => 'No refresh token found');
+        return this.http.post(AUTH_API + 'refreshtoken', { refreshToken });
+
+    }
+
+
+    getAccessToken(): string | null {
+        return localStorage.getItem('access_token');
+    }
+
+    getRefreshToken(): string | null {
+        return localStorage.getItem('refresh_token');
+    }
+    saveAccessToken(token: string) {
+        localStorage.setItem('access_token', token);
+    }
+    saveRefreshToken(token: string) {
+        localStorage.setItem('refresh_token', token);
+    }
+    clearTokens() {
+        localStorage.removeItem('access_token');
+        localStorage.removeItem('refresh_token');
+    }
+
+    getcurrentuser(): User | null {
+        const storedUser = localStorage.getItem("currentUser");
+        return storedUser ? JSON.parse(storedUser) : null;
+    }
+    isAuthenticated(): boolean {
+        const token = this.getAccessToken();
+        const user = this.getcurrentuser();
+        return !!token && !!user;
+    }
+    isValidated(): boolean {
+        const user = this.getcurrentuser();
+        return user?.status === true;
+    }
 }
 

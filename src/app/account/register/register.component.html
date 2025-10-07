@@ -17,7 +17,7 @@
       </div>
 
       <!-- Formulaire d'inscription -->
-      <div class="col-md-6 d-flex align-items-center">
+      <div *ngIf="!otp" class="col-md-6 d-flex align-items-center">
         <div class="card-body p-4 p-md-4 w-100">
           <div class="text-center mb-3">
             <a routerLink="/"><img src="assets/landing/image/LogoDark.png" alt="DENTEXIA Logo" height="50" /></a>
@@ -26,63 +26,133 @@
           </div>
 
           <form [formGroup]="signupForm" (ngSubmit)="onSubmit()" novalidate>
-            <!-- Email -->
-            <div class="mb-3">
-              <label for="useremail" class="form-label small">Email <span class="text-danger">*</span></label>
-              <input type="email" class="form-control form-control-sm" id="useremail" placeholder="Entrez votre email"
-                formControlName="email" [ngClass]="{ 'is-invalid': submitted && f['email'].errors }" required>
-              <div class="invalid-feedback">Veuillez saisir un email</div>
-            </div>
+
 
             <!-- Nom d'utilisateur -->
+            <div class="row mb-3">
+              <!-- Champ Prénom -->
+              <div class="col-md-6">
+                <label for="prenom" class="form-label small">
+                  Prénom <span class="text-danger">*</span>
+                </label>
+                <input type="text" class="form-control form-control-sm" id="prenom" placeholder="Entrez votre prénom"
+                  formControlName="prenom" [ngClass]="{ 'is-invalid': submitted && f['prenom'].errors }" required />
+                <div class="invalid-feedback">
+                  Veuillez saisir un prénom
+                </div>
+              </div>
+
+              <!-- Champ Nom -->
+              <div class="col-md-6">
+                <label for="nom" class="form-label small">
+                  Nom <span class="text-danger">*</span>
+                </label>
+                <input type="text" class="form-control form-control-sm" id="nom" placeholder="Entrez votre nom"
+                  formControlName="nom" [ngClass]="{ 'is-invalid': submitted && f['nom'].errors }" required />
+                <div class="invalid-feedback">
+                  Veuillez saisir un nom
+                </div>
+              </div>
+            </div>
             <div class="mb-3">
-              <label for="username" class="form-label small">Nom d'utilisateur <span
-                  class="text-danger">*</span></label>
-              <input type="text" class="form-control form-control-sm" id="username" placeholder="Entrez votre nom"
-                formControlName="name" [ngClass]="{ 'is-invalid': submitted && f['name'].errors }" required>
-              <div class="invalid-feedback">Veuillez saisir un nom d'utilisateur</div>
+              <label class="form-label small">Type d'établissement <span class="text-danger">*</span></label>
+              <div class="d-flex align-items-center gap-4 mt-1">
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" id="cabinet" value="CABINET" formControlName="structure"
+                    name="structure" />
+                  <label class="form-check-label" for="cabinet">CABINET</label>
+                </div>
+
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" id="laboratoire" value="LABORATOIRE"
+                    formControlName="structure" name="structure" />
+                  <label class="form-check-label" for="laboratoire">LABORATOIRE</label>
+                </div>
+              </div>
+
+              <div *ngIf="submitted && f['structure'].errors" class="text-danger small mt-1">
+                Veuillez sélectionner un type d'établissement
+              </div>
+            </div>
+
+
+            <div class="row mb-3">
+              <!-- Téléphone -->
+              <div class="col-md-6">
+                <label for="telephone" class="form-label small">
+                  Téléphone <span class="text-danger">*</span>
+                </label>
+                <input type="tel" class="form-control form-control-sm" id="telephone"
+                  placeholder="Entrez votre téléphone" formControlName="telephone"
+                  [ngClass]="{ 'is-invalid': submitted && f['telephone'].errors }" required />
+                <div class="invalid-feedback">Veuillez saisir un numéro de téléphone</div>
+              </div>
+
+              <!-- Email -->
+              <div class="col-md-6">
+                <label for="useremail" class="form-label small">
+                  Email <span class="text-danger">*</span>
+                </label>
+                <input type="email" class="form-control form-control-sm" id="useremail" placeholder="Entrez votre email"
+                  formControlName="email" [ngClass]="{ 'is-invalid': submitted && f['email'].errors }" required />
+                <div class="invalid-feedback">Veuillez saisir un email valide</div>
+              </div>
             </div>
 
             <!-- Mot de passe -->
             <div class="mb-3">
-              <label for="password-input" class="form-label small">Mot de passe <span
-                  class="text-danger">*</span></label>
+              <label for="password-input" class="form-label small">
+                Mot de passe <span class="text-danger">*</span>
+              </label>
+
               <div class="position-relative auth-pass-inputgroup">
                 <input [type]="fieldTextType ? 'text' : 'password'" class="form-control form-control-sm pe-5"
-                  placeholder="Entrez votre mot de passe" id="password-input" formControlName="password"
-                  [ngClass]="{ 'is-invalid': submitted && f['password'].errors }" required>
+                  id="password-input" placeholder="Entrez votre mot de passe" formControlName="motdepasse"
+                  [ngClass]="{ 'is-invalid': submitted && f['motdepasse'].errors }" required />
+
+                <!-- Bouton œil pour afficher/masquer -->
                 <button class="btn btn-link position-absolute end-0 top-0 text-muted p-1" type="button"
                   (click)="toggleFieldTextType()">
-                  <i class="ri-eye-fill align-middle"
-                    [ngClass]="{'mdi-eye-off-outline': !fieldTextType, 'mdi-eye-outline': fieldTextType}">
-                  </i>
+                  <i class="ri-eye-fill align-middle" [ngClass]="{
+          'mdi-eye-off-outline': !fieldTextType,
+          'mdi-eye-outline': fieldTextType
+        }"></i>
                 </button>
+              </div>
+
+              <!-- Messages d'erreur détaillés -->
+              <div *ngIf="submitted && f['motdepasse'].errors" class="text-danger small mt-1">
+                <div *ngIf="f['motdepasse'].errors['required']">
+                  Veuillez saisir un mot de passe
+                </div>
+                <div *ngIf="f['motdepasse'].errors['minlength']">
+                  Le mot de passe doit contenir au moins 6 caractères
+                </div>
+                <div *ngIf="f['motdepasse'].errors['maxlength']">
+                  Le mot de passe ne doit pas dépasser 40 caractères
+                </div>
+                <div *ngIf="f['motdepasse'].errors['pattern']">
+                  Le mot de passe doit contenir :
+                  <ul class="mb-0 ps-3">
+                    <li>une lettre majuscule</li>
+                    <li>une lettre minuscule</li>
+                    <li>un chiffre</li>
+                    <li>un caractère spécial</li>
+
+                  </ul>
+                </div>
               </div>
             </div>
 
-            <!-- Conditions 
-            <div class="mb-3">
-              <p class="mb-0 small text-muted fst-italic">
-                En vous inscrivant, vous acceptez les
-                <a routerLink="/pages/term-conditions" class="text-primary text-decoration-underline fst-normal">Conditions d'utilisation</a> de 
-              </p>
-            </div>-->
+
+
 
             <!-- Bouton d'inscription -->
             <div class="mt-3">
               <button class="btn btn-primary btn-sm w-100" type="submit">S'inscrire</button>
             </div>
 
-            <!-- Réseaux sociaux -->
-            <div class="mt-3 text-center">
-              <!-- Google -->
-              <div class="mt-3 pt-2 text-center">
-                <button type="button" class="btn btn-light btn-sm w-100">
-                  <i class="ri-google-fill fa-google "></i>
-                  S'inscrire avec Google
-                </button>
-              </div>
-            </div>
+
           </form>
 
           <div class="text-center mt-3">
@@ -92,7 +162,43 @@
           </div>
         </div>
       </div>
+      <div *ngIf="otp && authuser"
+        class="col-lg-6 col-md-10 mx-auto d-flex align-items-center justify-content-center bg-white">
+        <div class="card-body p-4 p-sm-5 text-center w-100">
 
+          <div class="mb-4">
+            <div
+              class="d-inline-flex align-items-center justify-content-center bg-primary bg-opacity-10 text-primary rounded-circle mb-3"
+              style="width:70px; height:70px;">
+              <i class="bi bi-shield-lock-fill fs-2"></i>
+            </div>
+            <h4 class="fw-bold mb-2">Vérifiez votre e-mail</h4>
+            <p class="text-muted mb-0">
+              Entrez le code à 6 chiffres envoyé à <span class="fw-semibold">{{authuser.email}}</span>
+            </p>
+          </div>
+
+          <form autocomplete="off" class="mb-3">
+            <div class="d-flex justify-content-center">
+              <ng-otp-input (onInputChange)="handleOtpChange($event)" [config]="config"></ng-otp-input>
+            </div>
+            <div *ngIf="otpForm.get('code')?.invalid && otpForm.get('code')?.touched" class="text-danger mt-2">
+              OTP invalide. Doit contenir 6 chiffres.
+            </div>
+          </form>
+
+          <button type="button" (click)="onOtpSubmit()" class="btn btn-primary w-100 mb-3">Confirmer</button>
+
+          <p class="mb-0">
+            Vous n’avez pas reçu de code ?
+            <button type="button" (click)="Renvoyer()"
+              class="btn btn-link p-0 fw-semibold text-primary text-decoration-underline">
+              Renvoyer
+            </button>
+          </p>
+
+        </div>
+      </div>
     </div><!-- row -->
   </div><!-- card -->
 </section>

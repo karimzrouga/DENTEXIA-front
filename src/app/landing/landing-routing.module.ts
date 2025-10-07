@@ -5,13 +5,14 @@ import { ContactComponent } from './contact/contact.component';
 import { DesignDentaireComponent } from './design-dentaire/design-dentaire.component';
 import { AppointmentComponent } from './appointment/appointment.component';
 import { ServicesComponent } from './services/services.component';
+import { LandingGuard } from '../core/guards/landing.guard';
 
 const routes: Routes = [
-  { path: '', component: LandingComponent, },
-  { path: 'contact', component: ContactComponent },
-  { path: 'design-dentaire', component: DesignDentaireComponent },
-  { path: 'appointment', component: AppointmentComponent },
-  { path: 'services', component: ServicesComponent }
+  { path: '', component: LandingComponent,   canActivate: [LandingGuard] },
+  { path: 'contact', component: ContactComponent ,canActivate: [LandingGuard] },
+  { path: 'design-dentaire', component: DesignDentaireComponent ,canActivate: [LandingGuard]  },
+  { path: 'appointment', component: AppointmentComponent ,canActivate: [LandingGuard] },
+  { path: 'services', component: ServicesComponent ,canActivate: [LandingGuard]  }
 
 ];
 @NgModule({

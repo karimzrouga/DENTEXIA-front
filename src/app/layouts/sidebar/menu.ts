@@ -46,28 +46,28 @@ export const MENU: MenuItem[] = [
     id: 5,
     label: 'Clients',
     icon: 'ph-users',
-    link: '/apps/clients',
+    link: 'clients',
     parentId: 4
   },
   {
     id: 6,
     label: 'Commandes',
     icon: 'ph-shopping-cart',
-    link: '/apps/commandes',
+    link: 'commandes',
     parentId: 4
   },
   {
     id: 7,
     label: 'Factures',
     icon: 'ph-file-text',
-    link: '/apps/factures',
+    link: 'factures',
     parentId: 4
   },
   {
     id: 8,
     label: 'Contact',
     icon: 'ph-phone',
-    link: '/apps/contact',
+    link: 'contact',
     parentId: 4
   }
 ];

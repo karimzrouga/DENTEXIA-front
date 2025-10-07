@@ -167,14 +167,28 @@ export class DesginComponent {
   onFileSelected(event: Event): void {
     const file = (event.target as HTMLInputElement).files?.[0];
     if (!file) return;
-
+    this.validatefile(file)
     const reader = new FileReader();
     this.files = [file];
-
-
-
     reader.readAsDataURL(file);
   }
+  
+  validatefile(file: File) {
+    const allowedTypes = ['image/png', 'image/jpeg', 'image/jpg', 'image/gif'];
+    if (!allowedTypes.includes(file.type)) {
+      this.toastr.warning('Seules les images PNG, JPG, JPEG et GIF sont autorisées.');
+      return;
+    }
+
+    const maxSizeInMB = 2;
+    const maxSizeInBytes = maxSizeInMB * 1024 * 1024;
+    if (file.size > maxSizeInBytes) {
+      this.toastr.warning(`La taille maximale autorisée est ${maxSizeInMB} Mo.`);
+      return;
+    }
+  }
+
+
   // filterdata
   filterdata() {
     if (this.term) {

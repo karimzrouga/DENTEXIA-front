@@ -23,7 +23,7 @@
                                                 {{introarticle?.description}}
                                             </p>
                                             <a routerLink="services" class="btn btn-primary">
-                                                Nos services
+                                                Nos serviceslanding/fournisseur
                                             </a>
                                         </div>
 
@@ -40,30 +40,30 @@
                                 <div class="container">
                                     <div class="suppliers-grid">
                                         <div class="supplier-item">
-                                            <img src="assets/images/fournisseur/3m.png" alt="3M" class="supplier-logo">
+                                            <img src="assets/landing/fournisseur/3m.png" alt="3M" class="supplier-logo">
                                         </div>
                                         <div class="supplier-item">
-                                            <img src="assets/images/fournisseur/exocad.png" alt="Exocad"
+                                            <img src="assets/landing/fournisseur/exocad.png" alt="Exocad"
                                                 class="supplier-logo">
                                         </div>
                                         <div class="supplier-item">
-                                            <img src="assets/images/fournisseur/carestream.webp" alt="Carestream"
+                                            <img src="assets/landing/fournisseur/carestream.webp" alt="Carestream"
                                                 class="supplier-logo">
                                         </div>
                                         <div class="supplier-item">
-                                            <img src="assets/images/fournisseur/cerec.png" alt="CEREC"
+                                            <img src="assets/landing/fournisseur/cerec.png" alt="CEREC"
                                                 class="supplier-logo">
                                         </div>
                                         <div class="supplier-item">
-                                            <img src="assets/images/fournisseur/itero.png" alt="iTero"
+                                            <img src="assets/landing/fournisseur/itero.png" alt="iTero"
                                                 class="supplier-logo">
                                         </div>
                                         <div class="supplier-item">
-                                            <img src="assets/images/fournisseur/medit.png" alt="Medit"
+                                            <img src="assets/landing/fournisseur/medit.png" alt="Medit"
                                                 class="supplier-logo">
                                         </div>
                                         <div class="supplier-item">
-                                            <img src="assets/images/fournisseur/planmeca.png" alt="Planmeca"
+                                            <img src="assets/landing/fournisseur/planmeca.png" alt="Planmeca"
                                                 class="supplier-logo">
                                         </div>
                                     </div>
@@ -138,11 +138,11 @@
                             <section class="products-section">
                                 <div class="container">
                                     <div class="products-header">
-                                        <h3 class="products-subtitle"> {{produitArticle.titre}}</h3>
-                                        <h2 class="products-title"> {{produitArticle.soustitre}}</h2>
+                                        <h3 class="products-subtitle"> {{produitArticle?.titre}}</h3>
+                                        <h2 class="products-title"> {{produitArticle?.soustitre}}</h2>
                                     </div>
 
-                                    <div class="products-content">
+                                    <div  *ngIf="produitArticle?.media" class="products-content">
                                         <div class="products-carousel">
                                             <div class="custom-carousel">
                                                 <img [src]="'assets/landing/' + produitArticle.media[currentIndex]"
@@ -158,7 +158,7 @@
 
                                         <div class="products-text">
                                             <p>
-                                                {{produitArticle.description}}
+                                                {{produitArticle?.description}}
                                             </p>
                                         </div>
                                     </div>

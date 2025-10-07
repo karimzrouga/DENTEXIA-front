@@ -1,21 +1,26 @@
+import { ValidationComponent } from './validation/validation.component';
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 
 // Component
 import { LoginComponent } from './login/login.component';
 import { RegisterComponent } from './register/register.component';
+import { GuestGuard } from '../core/guards/guest.guard';
+import { ValidationGuard } from '../core/guards/validation.guard';
 
 const routes: Routes = [
-  {
-    path: 'auth', loadChildren: () => import('./auth/auth.module').then(m => m.AuthModule)
-  },
+
   {
     path: 'login',
-    component: LoginComponent
+    component: LoginComponent, canActivate: [GuestGuard]
   },
   {
     path: 'register',
-    component: RegisterComponent
+    component: RegisterComponent, canActivate: [GuestGuard]
+  },
+  {
+    path: 'validation',
+    component: ValidationComponent, canActivate: [ValidationGuard]
   },
 ];
 

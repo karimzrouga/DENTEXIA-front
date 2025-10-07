@@ -2,6 +2,7 @@ import { Component, Output, EventEmitter, Inject } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { AuthenticationService } from 'src/app/core/services/auth.service';
 import { Router } from '@angular/router';
+import { User } from 'src/app/core/models/auth.models';
 
 
 @Component({
@@ -13,7 +14,7 @@ export class TopbarComponent {
 
   element: any;
   mode: string | undefined;
-
+  user: User = new User();
   @Output() mobileMenuButtonClicked = new EventEmitter();
 
   constructor(@Inject(DOCUMENT) private document: any,
@@ -23,6 +24,10 @@ export class TopbarComponent {
 
   ngOnInit(): void {
     this.element = document.documentElement;
+    const storedUser = localStorage.getItem('currentUser');
+    if (storedUser) {
+      this.user = JSON.parse(storedUser) as User;
+    }
 
   }
 
@@ -124,8 +129,9 @@ export class TopbarComponent {
   /**
    * Logout the user
    */
-  logout() {
-    this.authService.logout();
+  async logout() {
+    await this.authService.logout();
     this.router.navigate(['/auth/login']);
   }
+
 }

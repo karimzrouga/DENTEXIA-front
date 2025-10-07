@@ -16,11 +16,16 @@ import { AccueilComponent } from './accueil/accueil.component';
 import { SettingRoutingModule } from './setting-routing.module';
 import { ServiceComponent } from './service/service.component';
 import { DesginComponent } from './desgin/desgin.component';
+import { TabsModule } from 'ngx-bootstrap/tabs';
+import { ProgressbarModule } from 'ngx-bootstrap/progressbar';
+import { NgSelectModule } from '@ng-select/ng-select';
+import { AccordionModule } from 'ngx-bootstrap/accordion';
+import { ProfileSettingsComponent } from './profile-settings/profile-settings.component';
 
 
 @NgModule({
   declarations: [
-    AccueilComponent,ServiceComponent,DesginComponent
+    AccueilComponent, ServiceComponent, DesginComponent,ProfileSettingsComponent
   ],
   imports: [
     CommonModule,
@@ -37,6 +42,17 @@ import { DesginComponent } from './desgin/desgin.component';
     SimplebarAngularModule,
     SlickCarouselModule,
     BsDropdownModule.forRoot(),
+    CommonModule,
+    SharedModule,
+    BsDropdownModule.forRoot(),
+    TabsModule.forRoot(),
+    ProgressbarModule.forRoot(),
+    NgSelectModule,
+    FormsModule,
+    ReactiveFormsModule,
+    PaginationModule.forRoot(),
+    AccordionModule.forRoot(),
+    BsDatepickerModule
 
   ]
 })
