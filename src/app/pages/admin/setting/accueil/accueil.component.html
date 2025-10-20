@@ -1,0 +1,505 @@
+<!-- Start Breadcrumbs -->
+<app-breadcrumbs title="Acceuil" [breadcrumbItems]="breadCrumbItems"></app-breadcrumbs>
+<!-- End Breadcrumbs -->
+<!-- showModal -->
+<div bsModal #showModal="bs-modal" class="modal fade" id="showModal">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-light p-3">
+                <h5 class="modal-title">Ajouter Article</h5>
+                <button type="button" class="btn-close" (click)="showModal.hide()"></button>
+            </div>
+
+            <form (ngSubmit)="saveArticle()" [formGroup]="articlesForm" class="tablelist-form" novalidate
+                autocomplete="off">
+                <div class="modal-body">
+                    <input type="hidden" formControlName="id">
+
+                    <div class="mb-3">
+                        <label for="titre-field" class="form-label">Titre</label>
+                        <input type="text" id="titre-field" formControlName="titre" class="form-control"
+                            placeholder="Entrez le titre" required>
+                        <div *ngIf="submitted && articlesForm.get('titre')?.invalid" class="alert alert-danger py-2">
+                            Le titre est requis
+                        </div>
+                    </div>
+
+
+
+                    <div class="mb-3">
+                        <label for="description-field" class="form-label">Description</label>
+                        <textarea id="description-field" formControlName="description" class="form-control" rows="3"
+                            placeholder="Entrez la description" required></textarea>
+                        <div *ngIf="submitted && articlesForm.get('description')?.invalid"
+                            class="alert alert-danger py-2">
+                            La description est requise
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="media-field" class="form-label">Image</label>
+                        <input required type="file" id="media-field" class="form-control"
+                            (change)="onFileSelected($event,'des')" accept="image/*" required>
+                        <div *ngIf="submitted && files.length==0" class="alert alert-danger py-2">
+                            Image est requis
+                        </div>
+                    </div>
+
+
+
+                </div>
+                <div class="modal-footer">
+                    <div class="hstack gap-2 justify-content-end">
+                        <button type="button" class="btn btn-light" (click)="showModal.hide()">Annuler</button>
+                        <button type="submit" class="btn btn-success" id="add-btn">Ajouter</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<!-- end showModal -->
+
+
+<!-- deleteRecordModal -->
+<div bsModal #deleteRecordModal="bs-modal" id="deleteRecordModal" class="modal fade zoomIn">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="btn-close" id="deleteRecord-close"
+                    (click)="deleteRecordModal.hide()"></button>
+            </div>
+            <div class="modal-body p-md-5">
+                <div class="text-center">
+                    <div class="text-danger">
+                        <i class="bi bi-trash display-4"></i>
+                    </div>
+                    <div class="mt-4">
+                        <h3 class="mb-2">Êtes-vous sûr ?</h3>
+                        <p class="text-muted fs-lg mx-3 mb-0">Êtes-vous sûr de vouloir supprimer cet enregistrement ?</p>
+                    </div>
+                </div>
+                <div class="d-flex gap-2 justify-content-center mt-4 mb-2">
+                    <button type="button" class="btn w-sm btn-light btn-hover"
+                        (click)="deleteRecordModal.hide()">Annuler</button>
+                    <button type="button" class="btn w-sm btn-danger btn-hover" id="delete-record"
+                        (click)="deletearticles()">Oui, supprimez-le !
+                        </button>
+                </div>
+            </div>
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div><!-- /deleteRecordModal -->
+
+<!-- deleteImageModal -->
+<div bsModal #deleteImageModal="bs-modal" id="deleteImageModal" class="modal fade zoomIn">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <!-- Header -->
+            <div class="modal-header border-0">
+
+                <button type="button" class="btn-close" (click)="deleteImageModal.hide()"></button>
+            </div>
+
+            <!-- Body -->
+            <div class="modal-body p-md-4 text-center">
+                <div class="text-danger mb-3">
+                    <i class="bi bi-trash display-4"></i>
+                </div>
+                <h4 class="fw-bold">Supprimer l’image ?</h4>
+                <p class="text-muted">
+                    Cette action est <strong>définitive</strong>. L’image sera supprimée et ne pourra pas être
+                    récupérée.
+                </p>
+            </div>
+
+            <!-- Footer -->
+            <div class="modal-footer border-0 d-flex justify-content-center gap-2">
+                <button type="button" class="btn btn-outline-secondary px-4" (click)="deleteImageModal.hide()">
+                    Annuler
+                </button>
+                <button type="button" class="btn btn-danger px-4" (click)="removeImage()">
+                    <i class="bi bi-trash me-1"></i> Oui, supprimer
+                </button>
+            </div>
+
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div><!-- /deleteImageModal -->
+<!-- Start Introduction -->
+<div class="row">
+    <div class="col-lg-12">
+        <div class="card">
+            <div class="card-body">
+                <div class="d-flex align-items-center flex-wrap gap-3">
+                    <div class="flex-grow-1">
+                        <h3 class="card-title mb-0"> Introduction</h3>
+                    </div>
+                    <button *ngIf="!isIntroductionEditMode" type="button" class="btn btn-primary"
+                        (click)="EditIntroduction(true)">Modifier</button>
+                </div>
+            </div>
+        </div>
+    </div><!--end col-->
+</div><!--end row-->
+
+
+<div class="row">
+    <div class="col-12">
+        <form (ngSubmit)="updateintroduction()" [formGroup]="IntroForm">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row gx-5 gy-4 align-items-start">
+
+                        <!-- Formulaire -->
+                        <div class="col-12 col-md-7 col-lg-8 col-xl-7">
+
+                            <div class="mb-3">
+                                <label class="form-label">Titre <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" formControlName="titre"
+                                    placeholder="Introduction titre" [readonly]="!isIntroductionEditMode" />
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Sous Titre <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" formControlName="soustitre"
+                                    placeholder="Introduction sous titre" [readonly]="!isIntroductionEditMode" />
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Description <span class="text-danger">*</span></label>
+                                <textarea class="form-control" rows="5" formControlName="description"
+                                    placeholder="Écrivez votre texte ici..."
+                                    [readonly]="!isIntroductionEditMode"></textarea>
+                            </div>
+
+                        </div>
+                        <!-- end col -->
+
+                        <!-- Image Upload + Preview -->
+                        <div class="col-12 col-md-5">
+                            <div class="card border-0 shadow-sm rounded-3 text-center position-relative">
+
+                                <img [src]="Intropreview" alt="Aperçu" class="img-fluid rounded-3 shadow-sm"
+                                    style="max-height: 220px; object-fit: cover;" />
+
+                                <!-- Upload visible seulement en mode édition -->
+                                <label *ngIf="isIntroductionEditMode"
+                                    class="btn btn-light rounded-circle shadow position-absolute bottom-0 end-0 m-3 d-flex align-items-center justify-content-center"
+                                    style="width: 42px; height: 42px; cursor: pointer;">
+                                    <i class="bi bi-camera-fill"></i>
+                                    <input type="file" class="d-none" accept="image/*"
+                                        (change)="onFileSelected($event,'intro')">
+                                </label>
+
+                            </div>
+                        </div>
+
+                        <!-- Boutons -->
+                        <div class="col-12 d-flex justify-content-center gap-3 mt-3">
+                            <button *ngIf="isIntroductionEditMode" type="button" class="btn btn-outline-secondary"
+                                (click)="EditIntroduction(false)">Annuler</button>
+                            <button *ngIf="isIntroductionEditMode" type="submit"
+                                class="btn btn-primary">Enregistrer</button>
+
+                        </div>
+
+                    </div><!-- end row -->
+                </div>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+
+<div class="row">
+    <div class="col-lg-12">
+        <div class="card">
+            <div class="card-body">
+                <div class="d-flex align-items-center flex-wrap gap-3">
+                    <div class="flex-grow-1">
+                        <h3 class="card-title mb-0"> Produits populaires</h3>
+                    </div>
+                    <button *ngIf="!isProduitEditMode" type="button" class="btn btn-primary px-4"
+                        (click)="EditProduit(true)">Modifier</button>
+                </div>
+            </div>
+        </div>
+    </div><!--end col-->
+</div><!--end row-->
+
+<div class="row">
+    <div class="col-12">
+        <form (ngSubmit)="updateproduit()" [formGroup]="ProduitForm">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row g-4">
+
+                        <!-- Formulaire -->
+                        <div class="col-12 col-md-7 col-lg-8 col-xl-7">
+
+                            <div class="mb-3">
+                                <label class="form-label">Titre <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" formControlName="titre"
+                                    placeholder="Titre produit" [readonly]="!isProduitEditMode" />
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Sous Titre <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" formControlName="soustitre"
+                                    placeholder="Sous titre produit" [readonly]="!isProduitEditMode" />
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Description <span class="text-danger">*</span></label>
+                                <textarea class="form-control" rows="8" formControlName="description"
+                                    placeholder="Écrivez votre texte ici..." [readonly]="!isProduitEditMode"></textarea>
+                            </div>
+
+                        </div>
+                        <!-- end col -->
+
+                        <!-- Grid d'images (max 6) -->
+                        <div class="col-12 col-lg-4">
+                            <h6 class="fw-bold text-info mb-3">Images (max 6)</h6>
+
+                            <div class="row g-3">
+                                <div class="col-6" *ngFor="let img of produitArticle?.media; let i = index">
+                                    <div class="card border-0 shadow-sm position-relative">
+                                        <img [src]="'assets/landing/' + img" class="img-fluid rounded"
+                                            style="height: 140px; object-fit: cover;">
+                                        <button *ngIf="isProduitEditMode" type="button"
+                                            class="btn btn-sm btn-danger rounded-circle shadow position-absolute top-0 end-0 m-2 d-flex align-items-center justify-content-center"
+                                            style="width: 32px; height: 32px;" (click)="ConfirmremoveImage(i)">
+                                            <i class="bi bi-x-lg"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Images ajoutées avant sauvegarde -->
+                                <div class="col-6" *ngFor="let img of newMediaPreview; let i = index">
+                                    <div class="card border-0 shadow-sm position-relative">
+                                        <img [src]="img" class="img-fluid rounded"
+                                            style="height: 140px; object-fit: cover;">
+                                        <button *ngIf="isProduitEditMode" type="button"
+                                            class="btn btn-sm btn-danger rounded-circle shadow position-absolute top-0 end-0 m-2 d-flex align-items-center justify-content-center"
+                                            style="width: 32px; height: 32px;" (click)="removeNewImage(i)">
+                                            <i class="bi bi-x-lg"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+
+                                <!-- Bouton Ajouter si < 6 (uniquement en mode édition) -->
+                                <div class="col-6 d-flex"
+                                    *ngIf="isProduitEditMode && ((produitArticle.media?.length || 0) + (newMediaPreview?.length || 0) < 6)">
+                                    <label
+                                        class="w-100 h-100 d-flex flex-column justify-content-center align-items-center border border-dashed rounded shadow-sm cursor-pointer">
+                                        <i class="bi bi-plus-lg fs-2 text-muted"></i>
+                                        <span class="small text-muted">Ajouter</span>
+                                        <input type="file" class="d-none" accept="image/*" (change)="addImage($event)">
+                                    </label>
+                                </div>
+
+                            </div>
+                        </div>
+                        <!-- end col -->
+
+                        <!-- Boutons -->
+                        <div class="col-12 d-flex justify-content-center gap-3 mt-4">
+                            <button *ngIf="isProduitEditMode" type="button" class="btn btn-outline-secondary px-4"
+                                (click)="EditProduit(false)">Annuler</button>
+                            <button *ngIf="isProduitEditMode" type="submit"
+                                class="btn btn-primary px-4">Enregistrer</button>
+
+                        </div>
+
+                    </div><!-- end row -->
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+
+
+
+
+<!--Design Dentaire-->
+
+
+
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body">
+            <div class="d-flex align-items-center flex-wrap gap-3">
+                <div class="flex-grow-1">
+                    <h3 class="card-title mb-0">Design Dentaire</h3>
+                </div>
+                <div>
+                    <div class="d-flex flex-wrap gap-2">
+                        <button type="button" class="btn btn-primary add-btn" (click)="showAddform()"><i
+                                class="bi bi-plus-circle align-baseline me-1"></i> Ajouter
+                            Article</button>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div><!--end col-->
+
+<div class="row" id="customer-list">
+    <div class="col-xl-7">
+        <div class="card">
+            <div class="card-body">
+                <div class="row gy-3">
+                    <div class="col-xl-4">
+                        <div class="search-box">
+                            <input type="text" class="form-control search" placeholder="Search Articles, nom etc..."
+                                [(ngModel)]="term" (keyup)="filterdata()">
+                            <i class="ri-search-line search-icon"></i>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </div><!--end card-->
+        <div class="card">
+            <div class="card-body">
+                <div class="table-responsive table-card">
+                    <table class="table align-middle table-nowrap">
+                        <thead>
+                            <tr>
+                                <th class="Titre">Titre</th>
+                                <th class="Description">Description</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="list">
+                            <ng-container *ngFor="let data of articles; let i = index">
+                                <tr>
+                                    <td class="titre">{{ data.titre}}</td>
+                                    <td class="truncated-text">{{ data.description}}</td>
+                                    <td>
+                                        <div dropdown class="dropdown">
+                                            <button dropdownToggle class="btn btn-subtle-secondary btn-sm dropdown"
+                                                type="button">
+                                                <i class="ri-more-fill align-middle"></i>
+                                            </button>
+                                            <ul *bsDropdownMenu class="dropdown-menu dropdown-menu-end">
+                                                <li><a class="dropdown-item view-item-btn" href="javascript:void(0);"
+                                                        (click)="viewarticles(i)">
+                                                        <i class="ri-eye-fill align-bottom me-2 text-muted"></i>View</a>
+                                                </li>
+                                                <li><a class="dropdown-item edit-item-btn" href="javascript:void(0);"
+                                                        (click)="editarticles(i)">
+                                                        <i
+                                                            class="ri-pencil-fill align-bottom me-2 text-muted"></i>Edit</a>
+                                                </li>
+                                                <li>
+
+                                                </li>
+                                                <li><a class="dropdown-item remove-item-btn" href="javascript:void(0);"
+                                                        (click)="removearticles(data.id)">
+                                                        <i
+                                                            class="ri-delete-bin-fill align-bottom me-2 text-muted"></i>Delete</a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </ng-container>
+                        </tbody>
+
+                    </table>
+                </div>
+                <div id="elmLoader">
+                    <div class="spinner-border text-primary avatar-sm" role="status">
+                        <span class="visually-hidden">Chargement en cours...</span>
+                    </div>
+                </div>
+                <div class="noresult" *ngIf="articleslist?.length==0">
+                    <div class="text-center py-4">
+                        <i class="ph-magnifying-glass fs-1 text-primary"></i>
+                        <h5 class="mt-2">Désolé(e) ! Aucun résultat trouvé</h5>
+                        <p class="text-muted mb-0">Nous avons recherché plus de 10 Articles. Nous n'avons trouvé aucun
+                            article pour votre recherche</p>
+                    </div>
+                </div>
+                <div class="align-items-center mt-4 justify-content-between row text-center text-sm-start"
+                    id="pagination-element">
+                    <div class="col-sm">
+                        <div class="text-muted">
+                            Affichage de <span class="fw-semibold">{{articles.length}}</span> sur <span
+                                class="fw-semibold">{{articleslist.length}}</span> résultats
+                        </div>
+                    </div>
+                    <div class="col-sm-auto  mt-3 mt-sm-0">
+                        <pagination class="pagination-wrap hstack gap-2" [totalItems]="articleslist.length"
+                            [itemsPerPage]="10" (pageChanged)="pageChanged($event)"></pagination>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div><!--end col-->
+    <div class="col-xl-5" *ngIf="articlesDetail">
+        <div class="card mt-4">
+            <div class="card-body">
+
+                <!-- Bouton Supprimer -->
+                <div class="d-flex justify-content-end mb-3">
+                    <button class="btn btn-subtle-danger btn-icon" (click)="removearticles(articlesDetail.id)">
+                        <i class="ph-trash"></i>
+                    </button>
+                </div>
+
+                <!-- Titre et sous-titre -->
+                <div class="d-flex gap-3 align-items-center mb-3">
+                    <div class="flex-grow-1">
+                        <h5 class="fs-lg">{{ articlesDetail.titre }}</h5>
+                    </div>
+                </div>
+
+                <!-- Détails -->
+                <table class="table table-sm table-borderless">
+                    <tbody>
+                        <tr>
+                            <th>Description</th>
+                            <td>{{ articlesDetail.description }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Date de création</th>
+                            <td>{{ articlesDetail.dateCreated | date:'yyyy-MM-dd HH:mm' }}</td>
+                        </tr>
+                        <tr>
+                            <th>Dernière mise à jour</th>
+                            <td>{{ articlesDetail.lastUpdated | date:'yyyy-MM-dd HH:mm' }}</td>
+                        </tr>
+                        <tr>
+                            <th></th>
+                            <td>
+                                <ng-container   *ngIf="articlesDetail.media?.length; else noMedia">
+                                    <div class="d-flex flex-wrap gap-2">
+                                        <img *ngFor="let img of articlesDetail.media" [src]="'assets/landing/' + img"
+                                            [alt]="img" class="img-fluid rounded"
+                                            style="height: 140px; object-fit: cover;">
+                                    </div>
+                                </ng-container>
+                                <ng-template #noMedia>
+                                    <span class="text-muted">Aucun média associé</span>
+                                </ng-template>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+    </div>
+    <!--end row-->

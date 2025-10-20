@@ -1,0 +1,20 @@
+.description {
+  max-width: 150px;       /* Largeur maximale de la cellule */
+  white-space: nowrap;    /* Texte sur une seule ligne */
+  overflow: hidden;       /* Masque le texte qui dépasse */
+  text-overflow: ellipsis; /* Ajoute "…" à la fin si tronqué */
+}
+.hover-shadow-sm {
+  transition: all 0.2s ease-in-out;
+}
+
+.hover-shadow-sm:hover {
+  background-color: #f8f9fa;
+  transform: scale(1.01);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.bg-purple {
+  background-color: #6f42c1 !important; /* équivalent Bootstrap violet */
+}
+

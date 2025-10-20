@@ -6,12 +6,13 @@ import { Component, HostListener } from '@angular/core';
   styleUrls: ['./landing-footer.component.scss']
 })
 export class LandingFooterComponent {
- showGoTop = false; // controls visibility
+  showGoTop = false; // controls visibility
+  currentYear: number = new Date().getFullYear(); // propriété correcte
 
   @HostListener('window:scroll', [])
   onWindowScroll() {
     const scrollY = window.scrollY || document.documentElement.scrollTop;
-    this.showGoTop = scrollY > 200; 
+    this.showGoTop = scrollY > 200;
   }
 
   scrollToTop() {

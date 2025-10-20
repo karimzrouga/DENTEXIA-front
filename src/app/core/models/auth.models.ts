@@ -10,5 +10,6 @@ export class User {
   prenom?: string;
   adresse?: any;
   status?: boolean;
+  photoUrl?: string;
 
 }

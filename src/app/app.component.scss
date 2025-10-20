@@ -1,2 +1,9 @@
+.toast-top-right {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 9999;
+  pointer-events: none; /* pour ne pas bloquer le clic sur le contenu */
+}
 
 

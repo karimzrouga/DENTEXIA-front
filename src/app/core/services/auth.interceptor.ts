@@ -49,10 +49,13 @@ export class AuthInterceptor implements HttpInterceptor {
                                 });
                             } else {
                                 this.authService.clearTokens();
+                                this.authService.clearUser()
                                 observer.error(error);
                             }
                         } catch (refreshErr) {
                             this.authService.clearTokens();
+                            this.authService.clearUser()
+
                             observer.error(refreshErr);
                         } finally {
                             this.isRefreshing = false;

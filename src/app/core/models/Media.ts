@@ -1,11 +1,9 @@
-import { Section } from "./Section";
 
 export interface Media {
-  id ?: number;
+  id:number
   fileName: string;
-  soustitre: string;
+  path: string;
   fileType: string;
-  size: number;       
-  type: Section;         
-  data: any;   
+  size: number;
+originalName: string;
 }

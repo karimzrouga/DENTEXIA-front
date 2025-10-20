@@ -3,6 +3,7 @@ import { DOCUMENT } from '@angular/common';
 import { AuthenticationService } from 'src/app/core/services/auth.service';
 import { Router } from '@angular/router';
 import { User } from 'src/app/core/models/auth.models';
+import { UserService } from 'src/app/core/services/UserService.service';
 
 
 @Component({
@@ -19,16 +20,24 @@ export class TopbarComponent {
 
   constructor(@Inject(DOCUMENT) private document: any,
     private authService: AuthenticationService,
-    private router: Router,
+    private router: Router, private userService: UserService
   ) { }
 
   ngOnInit(): void {
     this.element = document.documentElement;
+    this.userService.currentUser$.subscribe(user => {
+      if (user) {
+        this.user = user;
+
+      }
+    });
+    /*
     const storedUser = localStorage.getItem('currentUser');
+ 
     if (storedUser) {
       this.user = JSON.parse(storedUser) as User;
     }
-
+*/
   }
 
   windowScroll() {

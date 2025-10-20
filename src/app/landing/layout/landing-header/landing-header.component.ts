@@ -1,3 +1,4 @@
+import { AuthenticationService } from 'src/app/core/services/auth.service';
 // landing-header.component.ts
 import { Component, HostListener, OnInit } from '@angular/core';
 import { Router, NavigationEnd } from '@angular/router';
@@ -25,7 +26,7 @@ export class LandingHeaderComponent implements OnInit {
 
   private routerSubscription: any;
 
-  constructor(private router: Router) {}
+  constructor(private router: Router) { }
 
   ngOnInit(): void {
     // Fermer le menu mobile lors de la navigation
@@ -53,9 +54,9 @@ export class LandingHeaderComponent implements OnInit {
   @HostListener('document:click', ['$event'])
   onDocumentClick(event: any): void {
     // Fermer le menu si on clique à l'extérieur
-    if (this.isMenuOpen && 
-        !event.target.closest('.btn-menu') && 
-        !event.target.closest('.mobile-menu-down')) {
+    if (this.isMenuOpen &&
+      !event.target.closest('.btn-menu') &&
+      !event.target.closest('.mobile-menu-down')) {
       this.closeMenu();
     }
   }
@@ -81,4 +82,7 @@ export class LandingHeaderComponent implements OnInit {
       this.routerSubscription.unsubscribe();
     }
   }
+ 
+
+
 }

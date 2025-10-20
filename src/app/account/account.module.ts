@@ -10,12 +10,13 @@ import { AccountRoutingModule } from './account-routing.module';
 import { LoginComponent } from './login/login.component';
 import { RegisterComponent } from './register/register.component';
 import { ValidationComponent } from './validation/validation.component';
+import { PassResetComponent } from './pass-reset/pass-reset.component';
 
 
 @NgModule({
   declarations: [
     LoginComponent,
-    RegisterComponent,ValidationComponent
+    RegisterComponent,ValidationComponent,PassResetComponent
 
 
   ],

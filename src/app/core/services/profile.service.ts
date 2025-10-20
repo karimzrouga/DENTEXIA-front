@@ -23,7 +23,7 @@ export class UserProfileService {
    * Mettre à jour le profil utilisateur
    * @param user Partial<User> -> on peut mettre à jour seulement certains champs
    */
-  updateProfile(user: User, id: any): Observable<User> {
+  updateProfile(user: any, id: any): Observable<User> {
     return this.http.put<User>(`${this.apiUrl}/profile/` + id, user);
   }
 

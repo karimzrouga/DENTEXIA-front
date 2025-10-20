@@ -20,6 +20,21 @@ const httpOptions = {
 export class AuthenticationService {
 
 
+    hasRole(role: string): boolean {
+        const user = this.getcurrentuser();
+        return !!user?.roles?.includes(role);
+    }
+
+    isClient(): boolean {
+        return this.hasRole("ROLE_CLIENT");
+    }
+
+    isAdmin(): boolean {
+        return this.hasRole("ROLE_ADMIN");
+    }
+
+
+
     user!: User;
     currentUserValue: any;
 
@@ -39,6 +54,12 @@ export class AuthenticationService {
     verify(data: any) {
 
         return this.http.post(AUTH_API + 'verify', data, httpOptions);
+    }
+    verifyOTP(code: string, email: string) {
+        return this.http.post(AUTH_API + 'verify-reset', { code, email }, httpOptions);
+    }
+    updatePassword(email: string, password: string, code: string) {
+        return this.http.post(AUTH_API + 'change-pass', { email, password, code }, httpOptions);
     }
     /**
      * Performs the auth
@@ -87,11 +108,8 @@ export class AuthenticationService {
      * Reset password
      * @param email email
      */
-    resetPassword(email: string) {
-        return getFirebaseBackend()!.forgetPassword(email).then((response: any) => {
-            const message = response.data;
-            return message;
-        });
+    resetPassword(email: string): Observable<any> {
+        return this.http.post(AUTH_API + 'reset-pass', { email }, httpOptions);
     }
 
 
@@ -121,10 +139,17 @@ export class AuthenticationService {
         localStorage.removeItem('access_token');
         localStorage.removeItem('refresh_token');
     }
+    clearUser() {
+        localStorage.removeItem('currentUser');
+    }
 
     getcurrentuser(): User | null {
-        const storedUser = localStorage.getItem("currentUser");
-        return storedUser ? JSON.parse(storedUser) : null;
+        const storedUser = localStorage.getItem('currentUser');
+        if (storedUser) {
+            const user = JSON.parse(storedUser) as User;
+            return user;
+        }
+        return null;
     }
     isAuthenticated(): boolean {
         const token = this.getAccessToken();

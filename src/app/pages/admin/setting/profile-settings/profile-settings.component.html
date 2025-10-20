@@ -1,0 +1,251 @@
+<!-- Start Breadcrumbs -->
+<app-breadcrumbs title="Paramètres du profil" [breadcrumbItems]="breadCrumbItems"></app-breadcrumbs>
+<!-- End Breadcrumbs -->
+
+<div class="row">
+
+  <div class="col-xxl-12">
+
+    <div class="d-flex align-items-center flex-wrap gap-2 mb-4">
+      <ul class="nav nav-pills arrow-navtabs nav-secondary gap-2 flex-grow-1 order-2 order-lg-1" role="tablist">
+        <li class="nav-item" role="presentation">
+          <a class="nav-link active" data-bs-toggle="tab" href="javascript:void(0);"
+            [class.active]="currentTab === 'personalDetails'" (click)="changeTab('personalDetails')" role="tab"
+            aria-selected="true">
+            Informations personnelles
+          </a>
+        </li>
+        <li class="nav-item" role="presentation">
+          <a class="nav-link" data-bs-toggle="tab" href="javascript:void(0);"
+            [class.active]="currentTab === 'changePassword'" (click)="changeTab('changePassword')" role="tab"
+            aria-selected="false" tabindex="-1">
+            Changer le mot de passe
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="tab-content">
+        <!-- Personal Details Form -->
+        <div [hidden]="currentTab !== 'personalDetails'" class="tab-pane active" id="personalDetails" role="tabpanel">
+          <div class="card">
+            <div class="card-header">
+              <h6 class="card-title mb-0">Informations personnelles</h6>
+            </div>
+
+            <!-- Photo de profil -->
+            <div class="col-lg-4 text-center">
+              <label for="profilePhotoInput" style="cursor: pointer;">
+                <img [src]="previewUrl ?  previewUrl : 'assets/users/'+ profilePhotoUrl"
+                  alt="Photo de profil" class="rounded-circle border border-2 mb-3"
+                  style="width: 140px; height: 140px; object-fit: cover;">
+
+                <div class="text-muted small">Cliquez sur l'image pour changer</div>
+              </label>
+              <input id="profilePhotoInput" type="file" class="d-none" (change)="onFileSelected($event)"
+                accept="image/*">
+              <div *ngIf="photoError" class="text-danger mt-1">{{ photoError }}</div>
+            </div>
+
+            <!-- Photo de profil -->
+
+
+
+            <div class="card-body">
+              <form [formGroup]="profileForm" (ngSubmit)="onSubmitProfile()">
+                <div class="row">
+                  <div class="col-lg-6">
+                    <div class="mb-3">
+                      <label for="nomInput" class="form-label">Nom</label>
+                      <input type="text" class="form-control" id="nomInput" formControlName="nom">
+                      <div *ngIf="profileForm.get('nom')?.invalid && profileForm.get('nom')?.touched"
+                        class="text-danger">
+                        Le nom est requis.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-lg-6">
+                    <div class="mb-3">
+                      <label for="prenomInput" class="form-label">Prénom</label>
+                      <input type="text" class="form-control" id="prenomInput" formControlName="prenom">
+                      <div *ngIf="profileForm.get('prenom')?.invalid && profileForm.get('prenom')?.touched"
+                        class="text-danger">
+                        Le prénom est requis.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-lg-6">
+                    <div class="mb-3">
+                      <label for="emailInput" class="form-label">Adresse Email</label>
+                      <input type="email" class="form-control" id="emailInput" formControlName="email">
+                      <div *ngIf="profileForm.get('email')?.invalid && profileForm.get('email')?.touched"
+                        class="text-danger">
+                        L'email est requis.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-lg-6">
+                    <div class="mb-3">
+                      <label for="telephoneInput" class="form-label">Numéro de téléphone</label>
+                      <input type="number" class="form-control" formControlName="telephone">
+                      <div *ngIf="profileForm.get('telephone')?.invalid && profileForm.get('telephone')?.touched"
+                        class="text-danger">
+                        Le téléphone est requis.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-lg-6">
+                    <div class="mb-3">
+                      <label class="form-label">Établissement</label>
+                      <p class="form-control mb-0" style="background-color: #fff; cursor: default;">
+                        {{ profileForm.get('structure')?.value || '—' }}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="col-lg-6">
+                    <div class="mb-3">
+                      <label for="adresseInput" class="form-label">Adresse</label>
+                      <input type="text" class="form-control" formControlName="adresse">
+                      <div *ngIf="profileForm.get('adresse')?.invalid && profileForm.get('adresse')?.touched"
+                        class="text-danger">
+                        L'adresse est requise.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-lg-6">
+                    <div class="mb-3">
+                      <label for="codepostalInput" class="form-label">Code postal</label>
+                      <input type="number" class="form-control" formControlName="codepostal">
+                      <div *ngIf="profileForm.get('codepostal')?.invalid && profileForm.get('codepostal')?.touched"
+                        class="text-danger">
+                        Le code postal est requis.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-lg-6">
+                    <div class="mb-3">
+                      <label for="villeInput" class="form-label">Ville</label>
+                      <input type="text" class="form-control" formControlName="ville">
+                      <div *ngIf="profileForm.get('ville')?.invalid && profileForm.get('ville')?.touched"
+                        class="text-danger">
+                        La ville est requise.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-lg-6">
+                    <div class="mb-3">
+                      <label for="paysInput" class="form-label">Pays</label>
+                      <input type="text" class="form-control" formControlName="pays">
+                      <div *ngIf="profileForm.get('pays')?.invalid && profileForm.get('pays')?.touched"
+                        class="text-danger">
+                        Le pays est requis.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-lg-6">
+                    <div class="mb-3">
+                      <label for="complementAdresseInput" class="form-label">Complément d'adresse</label>
+                      <input type="text" class="form-control" formControlName="complementAdresse">
+                    </div>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-info">Enregistrer les informations</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Change Password Form -->
+        <div [hidden]="currentTab !== 'changePassword'" class="tab-pane active" id="changePassword" role="tabpanel">
+          <div class="card-header">
+            <h6 class="card-title mb-0">Changer le mot de passe</h6>
+          </div>
+          <div class="card-body">
+            <form [formGroup]="passwordForm" (ngSubmit)="onSubmitPassword()">
+              <div class="row g-2 justify-content-lg-between align-items-center">
+                <div class="col-lg-4">
+                  <div class="auth-pass-inputgroup">
+                    <label for="oldpasswordInput" class="form-label">Ancien mot de passe*</label>
+                    <div class="position-relative">
+                      <input [type]="fieldTextType ? 'text' : 'password'" class="form-control password-input"
+                        id="oldpasswordInput" formControlName="oldPassword">
+                      <button
+                        class="btn btn-link position-absolute top-0 end-0 text-decoration-none text-muted password-addon"
+                        type="button" (click)="toggleFieldTextType()">
+                        <i class="ri-eye-fill align-middle"
+                          [ngClass]="{'mdi-eye-off-outline': !fieldTextType, 'mdi-eye-outline': fieldTextType}"></i>
+                      </button>
+                      <div *ngIf="passwordForm.get('oldPassword')?.invalid && passwordForm.get('oldPassword')?.touched"
+                        class="text-danger">
+                        L'ancien mot de passe est requis et doit respecter le format.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-lg-4">
+                  <div class="auth-pass-inputgroup">
+                    <label for="password-input" class="form-label">Nouveau mot de passe*</label>
+                    <div class="position-relative">
+                      <input [type]="fieldTextType1 ? 'text' : 'password'" class="form-control password-input"
+                        id="password-input" formControlName="newPassword">
+                      <button
+                        class="btn btn-link position-absolute end-0 top-0 text-decoration-none text-muted password-addon"
+                        type="button" (click)="toggleFieldTextType1()">
+                        <i class="ri-eye-fill align-middle"
+                          [ngClass]="{'mdi-eye-off-outline': !fieldTextType1, 'mdi-eye-outline': fieldTextType1}"></i>
+                      </button>
+                      <div *ngIf="passwordForm.get('newPassword')?.invalid && passwordForm.get('newPassword')?.touched"
+                        class="text-danger">
+                        Le nouveau mot de passe est requis et doit respecter le format.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-lg-4">
+                  <div class="auth-pass-inputgroup">
+                    <label for="confirm-password-input" class="form-label">Confirmer le mot de passe*</label>
+                    <div class="position-relative">
+                      <input [type]="fieldTextType2 ? 'text' : 'password'" class="form-control password-input"
+                        id="confirm-password-input" formControlName="confirmPassword">
+                      <button
+                        class="btn btn-link position-absolute end-0 top-0 text-decoration-none text-muted password-addon"
+                        type="button" (click)="toggleFieldTextType2()">
+                        <i class="ri-eye-fill align-middle"
+                          [ngClass]="{'mdi-eye-off-outline': !fieldTextType2, 'mdi-eye-outline': fieldTextType2}"></i>
+                      </button>
+                      <div
+                        *ngIf="passwordForm.get('confirmPassword')?.invalid && passwordForm.get('confirmPassword')?.touched"
+                        class="text-danger">
+                        La confirmation du mot de passe est requise et doit correspondre au nouveau mot de passe.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="d-flex align-items-center justify-content-between">
+                  <button type="submit" class="btn btn-info">Changer le mot de passe</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <!--end col-->
+</div>
+<!--end row-->

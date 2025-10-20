@@ -1,25 +1,22 @@
+import { ClientAuthGuard } from './core/guards/.clientauth.guard';
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 
 // Component
 import { LayoutComponent } from './layouts/layout.component';
-import { AuthlayoutComponent } from './authlayout/authlayout.component';
+import { AuthlayoutComponent } from './account/authlayout/authlayout.component';
 import { LandingComponent } from './landing/landing.component';
-import { AuthGuard } from './core/guards/auth.guard';
+import { AdminAuthGuard } from './core/guards/adminauth.guard';
 
 const routes: Routes = [
 
-  { path: '', component: LandingComponent, 
-    loadChildren: () => import('./landing/landing.module').then(m => m.LandingModule)
- },
+  { path: '', component: LandingComponent, loadChildren: () => import('./landing/landing.module').then(m => m.LandingModule) },
 
+  { path: 'dash', component: LayoutComponent, loadChildren: () => import('./pages/admin/admin.module').then(m => m.AdminModule), canActivate: [AdminAuthGuard] },
 
-  { path: 'dash', component: LayoutComponent, loadChildren: () => import('./pages/pages.module').then(m => m.PagesModule) , canActivate: [AuthGuard]},
-  //canActivate: [AuthGuard] 
+  { path: 'auth', component: AuthlayoutComponent, loadChildren: () => import('./account/account.module').then(m => m.AccountModule), },
 
-  // { path: 'pages', component: AuthlayoutComponent, loadChildren: () => import('./extraspages/extraspages.module').then(m => m.ExtraspagesModule) },
-
-  { path: 'auth', component: AuthlayoutComponent, loadChildren: () => import('./account/account.module').then(m => m.AccountModule),  },
+ { path: 'client', component: LayoutComponent, loadChildren: () => import('./pages/client/client.module').then(m => m.ClientModule), canActivate: [ClientAuthGuard] }
 
 ];
 

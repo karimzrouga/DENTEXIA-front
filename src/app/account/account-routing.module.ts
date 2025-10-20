@@ -7,6 +7,7 @@ import { LoginComponent } from './login/login.component';
 import { RegisterComponent } from './register/register.component';
 import { GuestGuard } from '../core/guards/guest.guard';
 import { ValidationGuard } from '../core/guards/validation.guard';
+import { PassResetComponent } from './pass-reset/pass-reset.component';
 
 const routes: Routes = [
 
@@ -22,6 +23,11 @@ const routes: Routes = [
     path: 'validation',
     component: ValidationComponent, canActivate: [ValidationGuard]
   },
+  {
+    path: 'pass-reset',
+    component: PassResetComponent, canActivate: [GuestGuard]
+  },
+
 ];
 
 @NgModule({

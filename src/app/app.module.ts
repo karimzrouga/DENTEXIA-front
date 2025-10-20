@@ -12,7 +12,7 @@ import { ToastrModule } from 'ngx-toastr';
 
 // component
 import { AppComponent } from './app.component';
-import { AuthlayoutComponent } from './authlayout/authlayout.component';
+import { AuthlayoutComponent } from './account/authlayout/authlayout.component';
 import { LandingModule } from './landing/landing.module';
 import { AuthInterceptor } from './core/services/auth.interceptor';
 
@@ -31,8 +31,7 @@ import { AuthInterceptor } from './core/services/auth.interceptor';
     BrowserAnimationsModule,
     AppRoutingModule,
     LayoutsModule,
-    ToastrModule.forRoot(),
-    FormsModule,
+    ToastrModule.forRoot(), FormsModule,
     ReactiveFormsModule,
   ],
   providers: [

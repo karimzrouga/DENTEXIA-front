@@ -32,7 +32,7 @@
                         <div class="mb-3">
                             <label for="username" class="form-label small">Email</label>
                             <input type="text" class="form-control form-control-sm" id="username"
-                                formControlName="email" placeholder="exemple@email.com"
+                                formControlName="email" placeholder="dentexia@email.com"
                                 [ngClass]="{ 'is-invalid': submitted && f['email'].errors }">
 
                             <div class="invalid-feedback" *ngIf="submitted && f['email'].errors">
@@ -68,14 +68,18 @@
                                         Le mot de passe est requis
                                     </div>
                                 </div>
+
                             </div>
                         </div>
 
 
                         <!-- Remember -->
                         <div class="form-check mb-3">
-                            <input class="form-check-input" type="checkbox" id="auth-remember-check">
-                            <label class="form-check-label small" for="auth-remember-check">Se souvenir de moi</label>
+                            <input class="form-check-input" type="checkbox" id="auth-remember-check"
+                                [checked]="remembered" (change)="saveRememberMe($event)">
+                            <label class="form-check-label small" for="auth-remember-check">
+                                Se souvenir de moi
+                            </label>
                         </div>
 
                         <!-- Submit -->
@@ -83,12 +87,12 @@
                             <button class="btn btn-primary btn-sm w-100" type="submit">Connexion</button>
                         </div>
 
-                      
+
                     </form>
 
                     <div class="text-center mt-4">
                         <p class="mb-0 small">Pas de compte ?
-                            <a routerLink="/auth/register" class="text-secondary text-decoration-underline">
+                            <a routerLink="/auth/register" class="text-info text-decoration-underline">
                                 Créer un compte
                             </a>
                         </p>

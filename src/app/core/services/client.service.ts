@@ -8,6 +8,7 @@ import { GlobalComponent } from 'src/app/global-component';
   providedIn: 'root'
 })
 export class ClientService {
+
   private apiUrl = `${GlobalComponent.API_URL}users`;
 
   constructor(private http: HttpClient) { }
@@ -15,7 +16,9 @@ export class ClientService {
   getClients(): Observable<any[]> {
     return this.http.get<any[]>(this.apiUrl);
   }
-
+  updateEtat(id: number, actif: boolean): Observable<string> {
+    return this.http.put(`${this.apiUrl}/${id}/etat?actif=${actif}`, null, { responseType: 'text' });
+  }
   getClientById(id: string): Observable<any> {
     return this.http.get<any>(`${this.apiUrl}/${id}`);
   }
@@ -32,5 +35,5 @@ export class ClientService {
   deleteClient(id: string): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
- 
+
 }

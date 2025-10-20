@@ -1,5 +1,5 @@
-import { Component, ElementRef, EventEmitter, HostListener, Output, ViewChild } from '@angular/core';
-
+import { AuthenticationService } from './../../core/services/auth.service';
+import { Component, ElementRef, EventEmitter, Output, ViewChild } from '@angular/core';
 import { MenuItem } from './menu.model';
 import { MENU } from './menu';
 import { Router, NavigationEnd } from '@angular/router';
@@ -16,13 +16,21 @@ export class SidebarComponent {
   @ViewChild('sideMenu') sideMenu!: ElementRef;
   @Output() mobileMenuButtonClicked = new EventEmitter();
 
-  constructor(private router: Router) {
-
+  constructor(private router: Router, 
+     private authenticationService: AuthenticationService) {
   }
 
   ngOnInit(): void {
     // Menu Items
+
     this.menuItems = MENU;
+    if (this.authenticationService.isAdmin()) {
+      this.menuItems = this.menuItems.filter((item: MenuItem) => item.acces && item.acces.includes("ADMIN"));
+    }
+    if (this.authenticationService.isClient()) {
+      this.menuItems = this.menuItems.filter((item: MenuItem) => item.acces && item.acces.includes("CLIENT"));
+    }
+
 
     this.router.events.subscribe((event) => {
       if (document.documentElement.getAttribute('data-layout') == 'vertical' || document.documentElement.getAttribute('data-layout') == 'horizontal') {

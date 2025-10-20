@@ -1,0 +1,217 @@
+<!-- Start Breadcrumbs -->
+<app-breadcrumbs title="Commande" [breadcrumbItems]="breadCrumbItems"></app-breadcrumbs>
+<!-- End Breadcrumbs -->
+
+
+<div class="row">
+    <div class="col-lg-12">
+        <div class="card">
+            <div class="card-body">
+                <div class="d-flex align-items-center flex-wrap gap-3">
+                    <div class="flex-grow-1">
+                        <h3 class="card-title mb-0">Types de Commande </h3>
+                    </div>
+                    <button type="button" class="btn btn-primary" (click)="showaddform()">
+                        Ajouter Type</button>
+                </div>
+            </div>
+        </div>
+    </div><!--end col-->
+</div><!--end row-->
+
+<div class=" row" id="customer-list">
+    <div class="col-xxl-7">
+        <div class="card">
+            <div class="card-body">
+                <div class="row gy-3">
+                    <div class="col-xl-4">
+                        <div class="search-box">
+                            <input type="text" class="form-control search" placeholder="Search titre, ..."
+                                [(ngModel)]="term" (keyup)="filterdata()">
+                            <i class="ri-search-line search-icon"></i>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </div><!--end card-->
+        <div class="card">
+            <div class="card-body">
+                <div class="table-responsive table-card">
+                    <table class="table align-middle table-nowrap">
+                        <thead>
+                            <tr>
+
+                                <th class="Titre">Type</th>
+                                <th class="Prix">Prix</th>
+                                <th class="Image">Image</th>
+                                <th class="Date">Date de création</th>
+                                <th class="Date">Dernière mise à jour</th>
+                                <th>Actions</th>
+
+                            </tr>
+                        </thead>
+                        <tbody class="list">
+                            <ng-container *ngFor="let data of types; let i = index">
+                                <tr>
+                                    <td class="truncated-text">{{ data.titre}}</td>
+                                    <td class="prix"> {{ data.prix | number:'1.2-2' }} <span
+                                            class="text-muted small">€</span>
+                                    </td>
+                                    <td class="img"> <img [src]="'assets/landing/' + data.photo" [alt]="i"
+                                            class="img-fluid rounded"
+                                            style="width: 70px; height: 70px; object-fit: cover;transition: transform 0.3s;">
+                                    </td>
+                                    <td class="dateCreated">{{ data.dateCreated | date:'yyyy-MM-dd HH:mm' }}</td>
+                                    <td class="lastUpdated">{{ data.lastUpdated| date:'yyyy-MM-dd HH:mm' }}</td>
+
+
+                                    <td>
+                                        <div dropdown class="dropdown">
+                                            <button dropdownToggle class="btn btn-subtle-secondary btn-sm dropdown"
+                                                type="button">
+                                                <i class="ri-more-fill align-middle"></i>
+                                            </button>
+                                            <ul *bsDropdownMenu class="dropdown-menu dropdown-menu-end">
+                                                <li><a class="dropdown-item view-item-btn" href="javascript:void(0);"
+                                                        (click)="viewtypes(i)">
+                                                        <i class="ri-eye-fill align-bottom me-2 text-muted"></i>View</a>
+                                                </li>
+                                                <li><a class="dropdown-item edit-item-btn" href="javascript:void(0);"
+                                                        (click)="edittypes(i)">
+                                                        <i
+                                                            class="ri-pencil-fill align-bottom me-2 text-muted"></i>Edit</a>
+                                                </li>
+                                                <li><a class="dropdown-item remove-item-btn" href="javascript:void(0);"
+                                                        (click)="removetypes(data.id)">
+                                                        <i
+                                                            class="ri-delete-bin-fill align-bottom me-2 text-muted"></i>Delete</a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </ng-container>
+                        </tbody>
+
+                    </table>
+                </div>
+                <div id="elmLoader">
+                    <div class="spinner-border text-primary avatar-sm" role="status">
+                        <span class="visually-hidden">Chargement en cours...</span>
+                    </div>
+                </div>
+                <div class="noresult" *ngIf="typeslist?.length==0">
+                    <div class="text-center py-4">
+                        <i class="ph-magnifying-glass fs-1 text-primary"></i>
+                        <h5 class="mt-2">Désolé(e) ! Aucun résultat trouvé</h5>
+                        <p class="text-muted mb-0">Nous avons recherché plus de 150 Types. Nous
+                            n'avons trouvé aucun
+                            Type pour votre recherche</p>
+                    </div>
+                </div>
+                <div class="align-items-center mt-4 justify-content-between row text-center text-sm-start"
+                    id="pagination-element">
+                    <div class="col-sm">
+                        <div class="text-muted">
+                            Affichage de <span class="fw-semibold">{{types?.length}}</span> sur
+                            <span class="fw-semibold">{{typeslist?.length}}</span> résultats
+                        </div>
+                    </div>
+                    <div class="col-sm-auto  mt-3 mt-sm-0">
+                        <pagination class="pagination-wrap hstack gap-2" [totalItems]="typeslist?.length"
+                            [itemsPerPage]="10" (pageChanged)="pageChanged($event)"></pagination>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div><!--end col-->
+
+</div><!--end row-->
+
+<!-- showModal -->
+<div bsModal #showModal="bs-modal" class="modal fade" id="showModal">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-light p-3">
+                <h5 class="modal-title" id="exampleModalLabel">Ajouter Type</h5>
+                <button type="button" class="btn-close" (click)="showModal.hide();"></button>
+            </div>
+            <form (ngSubmit)="savetypes()" [formGroup]="typesForm" class="tablelist-form" novalidate autocomplete="off">
+                <div class="modal-body">
+                    <input type="hidden" formControlName="id">
+
+                    <div class="mb-3">
+                        <label for="titre-field" class="form-label">Titre</label>
+                        <input type="text" id="titre-field" formControlName="titre" class="form-control"
+                            placeholder="Entrez le titre" required>
+                        <div *ngIf="submitted && typesForm.get('titre')?.invalid" class="alert alert-danger py-2">
+                            Le titre est requis
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="titre-field" class="form-label">Prix</label>
+                        <input type="number" id="titre-field" formControlName="prix" class="form-control"
+                            placeholder="Entrez le prix" required>
+                        <div *ngIf="submitted && typesForm.get('prix')?.invalid" class="alert alert-danger py-2">
+                            Le prix est requis
+                        </div>
+                    </div>
+
+
+
+                    <div class="mb-3">
+                        <label for="media-field" class="form-label">Image</label>
+                        <input type="file" id="media-field" class="form-control" (change)="onFileSelected($event)"
+                            accept="image/*" required>
+                        <div *ngIf="submitted && !file" class="alert alert-danger py-2">
+                            Image est requis
+                        </div>
+                    </div>
+
+
+
+                </div>
+                <div class="modal-footer">
+                    <div class="hstack gap-2 justify-content-end">
+                        <button type="button" class="btn btn-light" (click)="showModal.hide()">Annuler</button>
+                        <button type="submit" class="btn btn-success" id="add-btn">Enregistrer</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<!-- end showModal -->
+
+<!-- deleteRecordModal -->
+<div bsModal #deleteRecordModal="bs-modal" id="deleteRecordModal" class="modal fade zoomIn">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="btn-close" id="deleteRecord-close"
+                    (click)="deleteRecordModal.hide()"></button>
+            </div>
+            <div class="modal-body p-md-5">
+                <div class="text-center">
+                    <div class="text-danger">
+                        <i class="bi bi-trash display-4"></i>
+                    </div>
+                    <div class="mt-4">
+                        <h3 class="mb-2">Es-tu sûr?</h3>
+                        <p class="text-muted fs-lg mx-3 mb-0">Êtes-vous sûr de vouloir supprimer cet enregistrement ?
+                        </p>
+                    </div>
+                </div>
+                <div class="d-flex gap-2 justify-content-center mt-4 mb-2">
+                    <button type="button" class="btn w-sm btn-light btn-hover"
+                        (click)="deleteRecordModal.hide()">Close</button>
+                    <button type="button" class="btn w-sm btn-danger btn-hover" id="delete-record"
+                        (click)="deletetypes()">Oui, supprimez-le !</button>
+                </div>
+            </div>
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div><!-- /deleteRecordModal -->

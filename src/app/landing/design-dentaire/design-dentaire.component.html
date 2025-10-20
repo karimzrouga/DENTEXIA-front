@@ -39,7 +39,8 @@
 
       <div *ngFor="let item of design" class="card">
         <div class="card-icon-wrapper">
-          <img [src]="'assets/landing/' + (item.media?.[0] || '')" width="50" alt="Barre Dentaire Icon">
+          <img [src]="'assets/landing/' + (item.media?.[0] || '')" width="50" alt="Barre Dentaire Icon"
+            style="border-radius: 50%; object-fit: cover;">
         </div>
         <h3 class="card-title">{{item.titre}}</h3>
         <p class="card-text">

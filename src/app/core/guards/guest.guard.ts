@@ -8,14 +8,19 @@ import { AuthenticationService } from '../services/auth.service';
 })
 export class GuestGuard implements CanActivate {
 
-  constructor(private auth: AuthenticationService, private router: Router) {}
+  constructor(private auth: AuthenticationService, private router: Router) { }
 
   canActivate(): boolean {
     const user = this.auth.getcurrentuser();
 
     if (user?.status === true) {
-      // utilisateur connecté et validé → dashboard
-      this.router.navigate(['/dash']);
+      if (this.auth.isAdmin()) {
+        this.router.navigate(['/dash']);
+
+      } else {
+        this.router.navigate(['/client']);
+
+      }
       return false;
     }
 

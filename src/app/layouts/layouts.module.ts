@@ -33,7 +33,7 @@ import { FooterComponent } from './footer/footer.component';
     VerticalComponent,
     TopbarComponent,
     SidebarComponent,
-    FooterComponent],
+    FooterComponent,],
   imports: [
     CommonModule,
     BrowserAnimationsModule,

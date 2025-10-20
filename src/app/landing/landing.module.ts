@@ -8,17 +8,19 @@ import { LandingFooterComponent } from './layout/landing-footer/landing-footer.c
 import { LandingHeaderComponent } from './layout/landing-header/landing-header.component';
 import { ContactComponent } from './contact/contact.component';
 import { DesignDentaireComponent } from './design-dentaire/design-dentaire.component';
-import { AppointmentComponent } from './appointment/appointment.component';
 import { ServicesComponent } from './services/services.component';
+import { ReactiveFormsModule } from '@angular/forms';
+import { PrivacyPolicyComponent } from './privacy-policy/privacy-policy.component';
+import { TermConditionsComponent } from './term-conditions/term-conditions.component';
 
 
 @NgModule({
   declarations: [LandingComponent, LandingFooterComponent,
-     LandingHeaderComponent, ContactComponent,
-      DesignDentaireComponent,AppointmentComponent,ServicesComponent],
+     LandingHeaderComponent, ContactComponent,PrivacyPolicyComponent,TermConditionsComponent,
+      DesignDentaireComponent,ServicesComponent],
   imports: [
     CommonModule,
-    LandingRoutingModule,
+    LandingRoutingModule,ReactiveFormsModule
   ],
 
 })

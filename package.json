@@ -46,6 +46,7 @@
     "firebase": "^10.0.0",
     "flatpickr": "^4.6.13",
     "jquery": "^3.7.0",
+    "jwt-decode": "^4.0.0",
     "leaflet": "^1.9.4",
     "leaflet-routing-machine": "^3.2.12",
     "lord-icon-element": "^4.1.1",
