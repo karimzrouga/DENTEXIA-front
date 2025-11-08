@@ -170,7 +170,7 @@ export class ProfileSettingsComponent {
       })
 
       this.breadCrumbItems = [
-        { label: 'Dextexia', active: true },
+        { label: 'Prothéon', active: true },
         { label: 'Profil', active: true }
       ];
     }

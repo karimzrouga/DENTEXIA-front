@@ -11,7 +11,6 @@ import { CommonModule } from '@angular/common';
 import { SettingComponent } from './setting/setting/setting.component';
 import { AccueilComponent } from './setting/accueil/accueil.component';
 import { ServiceComponent } from './setting/service/service.component';
-import { DesginComponent } from './setting/desgin/desgin.component';
 import { ProfileSettingsComponent } from './setting/profile-settings/profile-settings.component';
 import { PaginationModule } from 'ngx-bootstrap/pagination';
 import { NgPipesModule } from 'ngx-pipes';
@@ -32,7 +31,6 @@ import { TypecommandeComponent } from './typecommande/typecommande.component';
   declarations: [SettingComponent,
      AccueilComponent,
       ServiceComponent,
-       DesginComponent, 
        ProfileSettingsComponent,ClientComponent,CommandeComponent ,TypecommandeComponent
   ],
   imports: [

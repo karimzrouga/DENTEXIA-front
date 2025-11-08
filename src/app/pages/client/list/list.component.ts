@@ -57,7 +57,7 @@ export class ListComponent {
      * BreadCrumb
      */
     this.breadCrumbItems = [
-      { label: 'Dentexia', active: true },
+      { label: 'Prothéon', active: true },
       { label: 'commandes', active: true }
     ];
 

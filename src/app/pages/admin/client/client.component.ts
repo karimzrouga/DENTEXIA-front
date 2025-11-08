@@ -49,8 +49,8 @@ export class ClientComponent {
      * BreadCrumb
      */
     this.breadCrumbItems = [
-      { label: 'gestion', active: true },
-      { label: 'clients', active: true }
+      { label: 'Prothéon', active: true },
+      { label: 'Clients', active: true }
     ];
 
     // Fetch Data

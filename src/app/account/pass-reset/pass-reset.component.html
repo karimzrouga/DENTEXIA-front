@@ -4,10 +4,10 @@
 
       <!-- Bloc image + texte -->
       <div class="col-md-6 d-none d-md-block position-relative">
-        <img src="assets/landing/dispersion.avif" alt="Dentexia"
+        <img src="assets/landing/dispersion.avif" alt="Prothéon"
           class="img-fluid h-100 w-100 object-fit-cover rounded-start">
         <div class="position-absolute bottom-0 start-0 w-100 p-3" style="background: rgba(0, 0, 0, 0.5);">
-          <h6 class="text-white mb-1">« Dentexia révolutionne le monde du design dentaire »</h6>
+          <h6 class="text-white mb-1">« Prothéon révolutionne le monde du design dentaire »</h6>
           <p class="text-white mb-0 small">Simon Hebrard</p>
           <p class="text-white mb-0 small">Laboratoire de prothèse dentaire</p>
           <p class="text-white mb-0 small">Toulouse, France</p>
@@ -18,14 +18,14 @@
       <div class="col-md-6 d-flex align-items-center">
         <div class="card-body p-4 w-100">
           <div class="text-center mt-2">
-            <a routerLink="/"><img src="assets/landing/image/LogoDark.png" alt="Logo Dentexia" height="50" /></a>
+            <a routerLink="/"><img src="assets/landing/image/LogoDark.png" alt="Logo Prothéon" height="80" /></a>
             <h5 class="fs-3xl mt-3">Mot de passe oublié ?</h5>
           </div>
 
           <!-- Step 1 : Email -->
           <div *ngIf="step === 1">
             <form [formGroup]="forgotPasswordForm" (ngSubmit)="onSubmitEmail()">
-              <p class="text-center text-muted mb-3">Entrez votre adresse e-mail pour recevoir le code OTP</p>
+              <p class="text-center text-muted mb-3">Entrez votre adresse e-mail pour recevoir le code  de verification</p>
               <div class="mb-3">
                 <label for="email" class="form-label">Adresse e-mail</label>
                 <input type="email" id="email" formControlName="email" class="form-control" />

@@ -74,7 +74,7 @@ export class AccueilComponent {
      * BreadCrumb
      */
     this.breadCrumbItems = [
-      { label: 'Dentexia', active: true },
+      { label: 'Prothéon', active: true },
       { label: 'Acceuil', active: true }
     ];
 

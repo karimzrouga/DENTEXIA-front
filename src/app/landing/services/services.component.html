@@ -7,14 +7,35 @@
       <div id="inner-content" class="inner-content-wrap">
         <div class="page-content">
 
+          <div class="drop-your-smile-section">
+            <div class="image-container">
+              <div class="video-wrapper">
+                <video #video autoplay loop playsinline>
+  <source src="assets/video.mp4" type="video/mp4">
+  Votre navigateur ne supporte pas la vidéo.
+</video>
+
+                <div class="play-overlay">
+                  <i class="fas fa-play-circle"></i>
+                </div>
+              </div>
+            </div>
+            <div class="content-container">
+              <h2>Découvrez ce que les experts Prothéon conçoivent au quotidien</h2>
+              <p>
+                Grâce à notre maîtrise des dernières innovations, nous sommes en mesure de vous proposer tous types de
+                design
+                3D, pour vous aider à offrir les meilleurs soins à vos patients.
+              </p>
+
+            </div>
+          </div>
+
           <section class="fl-row intro-middle">
             <div class="container-custom">
               <div class="row-custom">
-                <div class="container-custom text-center">
-                  <h3 class="heading wow fadeInDown mb-4-custom">
-                    Nos Services
-                  </h3>
-                </div>
+
+
                 <!-- Services -->
                 <div *ngFor="let service of services"
                   class="col-custom col-lg-4-custom col-md-6-custom col-sm-12-custom">

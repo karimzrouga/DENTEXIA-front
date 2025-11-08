@@ -45,7 +45,7 @@ export class ServiceComponent {
      * BreadCrumb
      */
     this.breadCrumbItems = [
-      { label: 'Dentexia', active: true },
+      { label: 'Prothéon', active: true },
       { label: 'services', active: true }
     ];
 

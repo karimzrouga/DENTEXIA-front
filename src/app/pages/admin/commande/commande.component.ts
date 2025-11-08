@@ -61,8 +61,8 @@ export class CommandeComponent {
      * BreadCrumb
      */
     this.breadCrumbItems = [
-      { label: 'Dentexia', active: true },
-      { label: 'commandes', active: true }
+      { label: 'Prothéon', active: true },
+      { label: 'Commandes', active: true }
     ];
 
     // Fetch Data

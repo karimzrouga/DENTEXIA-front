@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, ViewChild } from '@angular/core';
 import { Article } from 'src/app/core/models/Article';
 import { ArticleService } from 'src/app/core/services/article.service';
 
@@ -8,12 +8,18 @@ import { ArticleService } from 'src/app/core/services/article.service';
   templateUrl: './services.component.html',
   styleUrls: ['./services.component.scss']
 })
-export class ServicesComponent {
+export class ServicesComponent implements AfterViewInit {
   leftFaqItems: any[] = [];
   rightFaqItems: any[] = [];
   services: Article[] = []
+  @ViewChild('video', { static: false }) videoRef!: ElementRef<HTMLVideoElement>;
 
-
+  ngAfterViewInit() {
+    const video = this.videoRef.nativeElement;
+    video.muted = true;
+    video.autoplay = true;
+    video.play().catch(err => console.warn('Autoplay bloqué :', err));
+  }
   constructor(
     private articleService: ArticleService,
   ) {
@@ -39,7 +45,7 @@ export class ServicesComponent {
     const allFaqItems: any[] = [
       {
         id: 1,
-        question: 'Que fait DENTEXIA ?',
+        question: 'Que fait Prothéon ?',
         answer: 'Nous concevons et fabriquons des dispositifs dentaires numériques de haute précision.',
         isOpen: false
       },
@@ -51,7 +57,7 @@ export class ServicesComponent {
       },
       {
         id: 3,
-        question: 'Pourquoi choisir DENTEXIA ?',
+        question: 'Pourquoi choisir Prothéon ?',
         answer: 'Nous combinons expertise technique et équipements de pointe pour un résultat optimal.',
         isOpen: false
       },

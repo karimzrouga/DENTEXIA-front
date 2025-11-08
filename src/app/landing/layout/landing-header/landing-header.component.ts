@@ -20,7 +20,6 @@ export class LandingHeaderComponent implements OnInit {
   menuItems: MenuItem[] = [
     { title: 'Accueil', route: '/' },
     { title: 'Services', route: '/services' },
-    { title: 'Design Dentaire', route: '/design-dentaire' },
     { title: 'Contact', route: '/contact' }
   ];
 

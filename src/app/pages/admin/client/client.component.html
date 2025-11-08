@@ -1,5 +1,5 @@
 <!-- Start Breadcrumbs -->
-<app-breadcrumbs title="Clients" [breadcrumbItems]="breadCrumbItems"></app-breadcrumbs>
+<app-breadcrumbs title="Prothéon" [breadcrumbItems]="breadCrumbItems"></app-breadcrumbs>
 <!-- End Breadcrumbs -->
 
 
@@ -9,7 +9,7 @@
             <div class="card-body">
                 <div class="d-flex align-items-center flex-wrap gap-3">
                     <div class="flex-grow-1">
-                        <h3 class="card-title mb-0">clients List</h3>
+                        <h3 class="card-title mb-0"> List des clients</h3>
                     </div>
 
                 </div>
@@ -33,7 +33,7 @@
                     <div class="col-xl-4">
                         <div>
                             <select class="form-control" id="idStatus" (change)="selectStatus($event)">
-                                <option value="" selected>All Status</option>
+                                <option value="" selected>Tous les  Status</option>
                                 <option value="true">Actif</option>
                                 <option value="false">Inactif</option>
                             </select>
@@ -42,7 +42,7 @@
                     <div class="col-xl-4">
                         <div>
                             <select class="form-control" id="idStatus" (change)="selectStructure($event)">
-                                <option value="" selected>All Structure</option>
+                                <option value="" selected>Toutes les structures</option>
                                 <option value="CABINET"> CABINET</option>
                                 <option value="LABORATOIRE"> LABORATOIRE</option>
                             </select>

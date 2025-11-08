@@ -25,7 +25,7 @@ export const MENU: MenuItem[] = [
   },
   {
     id: 3,
-    label: 'Dentexia',
+    label: 'Prothéon',
     icon: 'ph-gear',
     acces: ["ADMIN"],
     subItems: [
@@ -41,12 +41,7 @@ export const MENU: MenuItem[] = [
         icon: 'ph-briefcase',
         link: 'service'
       },
-      {
-        id: 33,
-        label: 'Design Dentaire',
-        icon: 'ph-sparkle',
-        link: 'design'
-      }
+     
     ]
   },
   {

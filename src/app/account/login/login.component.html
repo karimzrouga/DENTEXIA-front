@@ -4,12 +4,12 @@
 
             <!-- Bloc image + texte -->
             <div class="col-md-6 d-none d-md-block position-relative">
-                <img src="assets/landing/dispersion.avif" alt="Dentexia"
+                <img src="assets/landing/dispersion.avif" alt="Prothéon"
                     class="img-fluid h-100 w-100 object-fit-cover rounded-start">
 
                 <!-- Texte superposé -->
                 <div class="position-absolute bottom-0 start-0 w-100 p-3" style="background: rgba(0,0,0,0.5);">
-                    <h6 class="text-white mb-1">"Dentexia est en train de révolutionner le monde du design dentaire"
+                    <h6 class="text-white mb-1">"Prothéon est en train de révolutionner le monde du design dentaire"
                     </h6>
                     <p class="text-white mb-0 small">Simon Hebrard</p>
                     <p class="text-white mb-0 small">Laboratoire prothèse dentaire</p>
@@ -22,9 +22,9 @@
                 <div class="card-body p-4 p-md-4 w-100">
                     <div class="text-center mb-3">
                         <a routerLink="/"><img src="assets/landing/image/LogoDark.png" alt="DENTEXIA Logo"
-                                height="50" /></a>
+                                height="80" /></a>
                         <h5 class="h4 mt-2">Se connecter</h5>
-                        <p class="text-muted small">Dentexia, distributeur de sourires.</p>
+                        <p class="text-muted small">Prothéon, distributeur de sourires.</p>
                     </div>
 
                     <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
@@ -32,7 +32,7 @@
                         <div class="mb-3">
                             <label for="username" class="form-label small">Email</label>
                             <input type="text" class="form-control form-control-sm" id="username"
-                                formControlName="email" placeholder="dentexia@email.com"
+                                formControlName="email" placeholder="prothéon@email.com"
                                 [ngClass]="{ 'is-invalid': submitted && f['email'].errors }">
 
                             <div class="invalid-feedback" *ngIf="submitted && f['email'].errors">
