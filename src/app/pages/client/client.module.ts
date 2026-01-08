@@ -21,10 +21,11 @@ import { ListComponent } from './list/list.component';
 import { TooltipModule } from 'ngx-bootstrap/tooltip';
 import { FlatpickrModule } from 'angularx-flatpickr';
 import { ProfileSettingsComponent } from './profile-settings/profile-settings.component';
+import { PaymentComponent } from './payment/payment.component';
 
 @NgModule({
   declarations: [
-   ListComponent, ProfileSettingsComponent, 
+   ListComponent, ProfileSettingsComponent, PaymentComponent
   ],
   imports: [
     CommonModule,
@@ -52,6 +53,7 @@ import { ProfileSettingsComponent } from './profile-settings/profile-settings.co
     BsDatepickerModule,
     TooltipModule, CountUpModule,
     FlatpickrModule.forRoot(),
+
 
   ]
 })

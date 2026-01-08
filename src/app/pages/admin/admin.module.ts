@@ -26,12 +26,19 @@ import { SharedModule } from 'src/app/shared/shared.module';
 import { ClientComponent } from './client/client.component';
 import { CommandeComponent } from './commande/commande.component';
 import { TypecommandeComponent } from './typecommande/typecommande.component';
+import { DashboardComponent } from './dashboard/dashboard.component';
+import { NgApexchartsModule } from 'ng-apexcharts';
+import { CountUpModule } from 'ngx-countup';
+import { NgxEchartsModule } from 'ngx-echarts';
+import * as echarts from 'echarts';
 
 @NgModule({
   declarations: [SettingComponent,
-     AccueilComponent,
-      ServiceComponent,
-       ProfileSettingsComponent,ClientComponent,CommandeComponent ,TypecommandeComponent
+    AccueilComponent,
+    ServiceComponent,
+    ProfileSettingsComponent, ClientComponent, CommandeComponent, TypecommandeComponent,
+    DashboardComponent,
+
   ],
   imports: [
     SharedModule,
@@ -51,7 +58,10 @@ import { TypecommandeComponent } from './typecommande/typecommande.component';
     ReactiveFormsModule,
     PaginationModule.forRoot(),
     AccordionModule.forRoot(),
- 
+    CountUpModule,
+    NgxEchartsModule.forRoot({ echarts }),
+    NgApexchartsModule
+
   ]
 })
 export class AdminModule { }

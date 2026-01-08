@@ -1,0 +1,158 @@
+:root {
+    --primary: #19e6d1;
+    --primary-dark: #14b8a7;
+    --primary-light: #e6fdfb;
+    --background-light: #f6f8f8;
+    --background-dark: #112120;
+    --surface-light: #ffffff;
+    --surface-dark: #1a2c2a;
+    --text-light: #1e293b;
+    --text-dark: #f1f5f9;
+    --border-light: #e2e8f0;
+    --border-dark: #334155;
+    --success: #10b981;
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    --radius: 12px;
+    --transition: all 0.3s ease;
+}
+
+body {
+    background-color: var(--background-light);
+    color: var(--text-light);
+    font-family: 'Inter', sans-serif;
+}
+
+/* Progress Bar */
+.progress-container {
+    display: flex;
+    justify-content: space-around;
+    margin: 2rem auto;
+}
+.progress-step {
+    text-align: center;
+    position: relative;
+}
+.step-number {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid var(--border-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    margin-bottom: 8px;
+    transition: var(--transition);
+}
+.progress-step.active .step-number {
+    background-color: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+}
+.progress-step.completed .step-number {
+    background-color: var(--success);
+    color: #fff;
+}
+
+/* Tabs */
+.nav-tabs {
+    border-bottom: 1px solid var(--border-light);
+}
+.nav-tabs .nav-link {
+    border: none;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    color: #64748b;
+    font-weight: 500;
+    transition: var(--transition);
+}
+.nav-tabs .nav-link:hover {
+    background-color: #f8fafc;
+    transform: translateY(-2px);
+}
+.nav-tabs .nav-link.active {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(25, 230, 209, 0.3);
+}
+
+/* Payment Button */
+.payment-btn {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    border: none;
+    border-radius: 10px;
+    padding: 1rem;
+    font-weight: 700;
+    font-size: 1.1rem;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    transition: var(--transition);
+}
+.payment-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(25, 230, 209, 0.3);
+}
+.payment-btn:active {
+    transform: scale(0.98);
+}
+
+/* Order Summary */
+.order-summary {
+    background-color: var(--surface-light);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 100px;
+}
+.product-image {
+    width: 80px;
+    height: 80px;
+    border-radius: 8px;
+    object-fit: cover;
+    border: 1px solid var(--border-light);
+}
+.price-row, .total-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+}
+.total-row {
+    border-top: 2px solid var(--border-light);
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+/* Footer links */
+.policy-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+}
+.policy-link {
+    color: #64748b;
+    text-decoration: none;
+    transition: var(--transition);
+}
+.policy-link:hover {
+    color: var(--primary-dark);
+}
+
+/* Animations */
+.fade-in {
+    animation: fadeIn 0.4s ease forwards;
+}
+@keyframes fadeIn {
+    from {opacity:0; transform: translateY(10px);}
+    to {opacity:1; transform: translateY(0);}
+}
+
+/* Dark Mode */
+@media (prefers-color-scheme: dark) {
+    body { background-color: var(--background-dark); color: var(--text-dark);}
+    .order-summary, .payment-tabs { background-color: var(--surface-dark); border-color: var(--border-dark);}
+    .nav-tabs { border-color: var(--border-dark);}
+    .nav-tabs .nav-link:hover { background-color: #334155;}
+    .product-image { border-color: var(--border-dark);}
+    .payment-btn:hover { box-shadow: 0 8px 20px rgba(25,230,209,0.5);}
+}

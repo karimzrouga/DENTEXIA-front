@@ -16,7 +16,7 @@ interface MenuItem {
 export class LandingHeaderComponent implements OnInit {
   isScrolled = false;
   isMenuOpen = false;
-
+  btn: string = "COMMANDER"
   menuItems: MenuItem[] = [
     { title: 'Accueil', route: '/' },
     { title: 'Services', route: '/services' },
@@ -25,7 +25,7 @@ export class LandingHeaderComponent implements OnInit {
 
   private routerSubscription: any;
 
-  constructor(private router: Router) { }
+  constructor(private router: Router, private authenticationService: AuthenticationService) { }
 
   ngOnInit(): void {
     // Fermer le menu mobile lors de la navigation
@@ -34,6 +34,12 @@ export class LandingHeaderComponent implements OnInit {
         this.closeMenu();
       }
     });
+
+    if (this.authenticationService.isAuthenticated()) {
+      this.btn = "MON COMPTE"
+    } else {
+      this.btn = "COMMANDER"
+    }
   }
 
   @HostListener('window:scroll', [])
@@ -81,7 +87,7 @@ export class LandingHeaderComponent implements OnInit {
       this.routerSubscription.unsubscribe();
     }
   }
- 
+
 
 
 }

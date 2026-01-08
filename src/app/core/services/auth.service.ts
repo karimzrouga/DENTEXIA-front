@@ -78,12 +78,7 @@ export class AuthenticationService {
         }, httpOptions);
     }
 
-    /**
-     * Returns the current user
-     */
-    public currentUser(): any {
-        return getFirebaseBackend()!.getAuthenticatedUser();
-    }
+ 
 
     // auth.service.ts
     async logout(): Promise<void> {

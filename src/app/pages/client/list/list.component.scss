@@ -32,5 +32,12 @@
   border: 2px solid #33B9CB !important; /* Bootstrap success */
   background-color: #e8f6f0;
 }
-
+.file-name {
+  display: inline-block;     
+  max-width: 200px;        
+  white-space: nowrap;        
+  overflow: hidden;            
+  text-overflow: ellipsis;     
+  vertical-align: middle;
+}
 

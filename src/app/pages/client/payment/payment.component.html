@@ -1,0 +1,133 @@
+<!-- Contenu principal -->
+<div class="container py-4">
+    <!-- Barre de progression -->
+
+
+    <div class="row g-4">
+        <!-- Section Paiement -->
+        <div class="col-lg-7">
+            <div class="mb-4">
+                <h1 class="h2 fw-bold mb-2">Finalisez votre paiement</h1>
+                <p class="text-muted mb-0">Commande #DDS-12345 • Total : {{commandeDetail?.prix}}€</p>
+            </div>
+
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-0">
+
+
+                    <div class="tab-content p-4">
+                        <!-- Formulaire Carte Bancaire -->
+                        <div class="tab-pane fade show active" id="card">
+                            <div id="card-element" class="form-control mb-3"></div>
+                            <button (click)="pay()" class="btn btn-primary w-100" [disabled]="isLoading">
+
+                                <span *ngIf="!isLoading">
+                                    Payer {{ commandeDetail?.prix }} €
+                                </span>
+
+                                <span *ngIf="isLoading">
+                                    <span class="spinner-border spinner-border-sm me-2" role="status"
+                                        aria-hidden="true"></span>
+                                    Paiement en cours...
+                                </span>
+
+                            </button>
+
+
+                        </div>
+
+                        <!-- PayPal -->
+                        <div class="tab-pane fade" id="paypal">
+                            <div class="text-center py-5">
+                                <div class="mb-4">
+                                    <i class="bi bi-paypal text-primary" style="font-size: 4rem;"></i>
+                                </div>
+                                <h4 class="fw-bold mb-3">Payer avec PayPal</h4>
+                                <p class="text-muted mb-4">Vous serez redirigé vers PayPal pour finaliser votre paiement
+                                    en toute sécurité.</p>
+                                <button class="btn payment-btn text-white w-100">
+                                    <i class="bi bi-arrow-right"></i>
+                                    Continuer vers PayPal
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Stripe -->
+                        <div class="tab-pane fade" id="stripe">
+                            <div class="text-center py-5">
+                                <div class="mb-4">
+                                    <i class="bi bi-bank text-primary" style="font-size: 4rem;"></i>
+                                </div>
+                                <h4 class="fw-bold mb-3">Payer avec Stripe</h4>
+                                <p class="text-muted mb-4">Vous serez redirigé vers Stripe pour finaliser votre paiement
+                                    en toute sécurité.</p>
+                                <button class="btn payment-btn text-white w-100">
+                                    <i class="bi bi-arrow-right"></i>
+                                    Continuer vers Stripe
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Résumé de la commande -->
+        <div class="col-lg-5">
+            <div class="card border-0 shadow-sm order-summary">
+                <div class="card-header bg-primary-light py-3">
+                    <h3 class="h5 fw-bold mb-0">{{commandeDetail?.ref}}</h3>
+                </div>
+                <div class="card-body">
+                    <!-- Produit -->
+                    <div class="d-flex align-items-start gap-3 mb-4">
+                        <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=400&h=400&fit=crop&crop=center"
+                            class="product-image" alt="Conception de couronne dentaire">
+                        <div class="flex-grow-1">
+                            <h6 class="fw-bold mb-1">{{commandeDetail?.typename}}</h6>
+                            <p class="text-muted small mb-1">{{commandeDetail?.description}}</p>
+                        </div>
+                        <div class="fw-bold">{{commandeDetail?.prix}} €</div>
+                    </div>
+
+                    <!-- Détails du prix -->
+                    <div class="border-top pt-3">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Sous-total</span>
+                            <span>{{commandeDetail?.prix}} €</span>
+                        </div>
+
+                        <div class="d-flex justify-content-between border-top pt-3">
+                            <span class="fw-bold">Total à payer</span>
+                            <span class="fw-bold text-primary fs-5">{{commandeDetail?.prix}} €</span>
+                        </div>
+                    </div>
+
+                    <!-- Garanties -->
+                    <div class="border-top mt-4 pt-4">
+                        <div class="d-flex justify-content-between flex-wrap gap-3">
+                            <div class="d-flex align-items-center gap-2">
+                                <i class="bi bi-shield-check text-success"></i>
+                                <span class="small">Paiement sécurisé</span>
+                            </div>
+                            <div class="d-flex align-items-center gap-2">
+                                <i class="bi bi-headset text-success"></i>
+                                <span class="small">Assistance 24h/24 et 7j/7</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Liens de pied de page -->
+    <div class="mt-5 pt-3 text-center">
+        <div class="d-flex justify-content-center gap-4 flex-wrap">
+            <a routerLink="/privacy" class="text-decoration-none text-muted small">Politique de confidentialité</a>
+            <a routerLink="/termconditions" class="text-decoration-none text-muted small">Conditions d’utilisation</a>
+            <a routerLink="/contact" class="text-decoration-none text-muted small">Contacter le support</a>
+        </div>
+    </div>
+</div>

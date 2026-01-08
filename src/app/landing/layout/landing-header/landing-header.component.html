@@ -24,7 +24,7 @@
                 <div class="top-bar-right">
                     <div class="button-header">
                         <a routerLink="/auth/login" class="button-primary btn-header">
-                            <span>COMMANDER</span>
+                            <span>{{btn}}</span>
                         </a>
                     </div>
                 </div>
@@ -53,7 +53,7 @@
 
         <div class="mobile-menu-footer">
             <a routerLink="/auth/login" class="mobile-button-primary" (click)="closeMenu()">
-                COMMANDER
+                {{btn}}
             </a>
         </div>
     </div>

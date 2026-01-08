@@ -1,4 +1,3 @@
-
 <!-- Start Breadcrumbs -->
 <app-breadcrumbs title="Prothéon" [breadcrumbItems]="breadCrumbItems"></app-breadcrumbs>
 <!-- End Breadcrumbs -->
@@ -65,10 +64,20 @@
                         <!-- Type de commande -->
                         <div class="col-md-6">
                             <label class="form-label fw-semibold">Type de commande :</label>
-                            <div class="form-control-plaintext">
-                                {{ editedcommandes.typename || 'Non renseigné' }}
+                            <div class="mb-1">
+                                <span class="text-primary">
+                                    {{ editedcommandes.typename ? editedcommandes.typename : 'Non renseigné' }}
+                                </span>
+                            </div>
+                            <label class="form-label fw-semibold">Prix :</label>
+                            <div>
+                                <span class="fw-bold text-info">
+                                    {{ editedcommandes.prix != null ? (editedcommandes.prix |
+                                    currency:'EUR':'symbol':'1.2-2') : '0 €' }}
+                                </span>
                             </div>
                         </div>
+
 
 
 
@@ -453,6 +462,22 @@
                     <!-- Info Card -->
                     <div class="card shadow-sm rounded-3 p-4 bg-light">
                         <div class="row g-4">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h5 class="fw-semibold mb-0">
+
+                                </h5>
+
+                                <button type="button"
+                                    class="btn btn-outline-success btn-sm rounded-pill d-flex align-items-center"
+                                    title="Télécharger la facture" *ngIf="commandesDetail.status === 'TERMINEE'"
+                                    (click)="downloadPdf(commandesDetail.id)">
+                                    <i class="bi bi-file-earmark-arrow-down me-1"></i>
+                                    Télécharger
+                                    <span *ngIf="downloadFile" class="spinner-border spinner-border-sm ms-2"></span>
+                                </button>
+                            </div>
+
+
 
                             <div class="col-12">
                                 <h6 class="text-uppercase text-muted fw-semibold small mb-3">Détails du client</h6>
@@ -530,7 +555,7 @@
                                                                 class="btn btn-sm btn-outline-success rounded-circle"
                                                                 title="Télécharger" (click)="download(file)">
                                                                 <i class="bi bi-download"></i>
-                                                                 <span *ngIf="loadingFile === file.fileName"
+                                                                <span *ngIf="loadingFile === file.fileName"
                                                                     class="spinner-border spinner-border-sm"></span>
                                                             </button>
                                                         </li>
@@ -555,7 +580,7 @@
                                                                 class="btn btn-sm btn-outline-primary rounded-circle"
                                                                 title="Télécharger" (click)="download(file)">
                                                                 <i class="bi bi-download"></i>
-                                                                 <span *ngIf="loadingFile === file.fileName"
+                                                                <span *ngIf="loadingFile === file.fileName"
                                                                     class="spinner-border spinner-border-sm"></span>
                                                             </button>
                                                         </li>

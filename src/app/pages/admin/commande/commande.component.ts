@@ -50,6 +50,8 @@ export class CommandeComponent {
   commandesDetail!: Commande;
   isDragOver = false;
   typescommande: Type[] = [];
+    downloadFile: string | null = null;
+
   constructor(private formBuilder: UntypedFormBuilder,
     public commandeService: CommandeService,
     private toastr: ToastrService, private typeCommandeService: TypeCommandeService) {
@@ -94,6 +96,30 @@ export class CommandeComponent {
     });
 
   }
+
+
+  downloadPdf(id: number) {
+    this.downloadFile = 'facture';
+
+    this.commandeService.downloadFacture(id).subscribe({
+      next: (data: Blob) => {
+        const fileURL = window.URL.createObjectURL(data);
+        const a = document.createElement('a');
+        a.href = fileURL;
+        a.download = `facture_${id}.pdf`;
+        a.click();
+        window.URL.revokeObjectURL(fileURL);
+        this.downloadFile = null;
+      },
+      error: (err) => {
+        console.error('Erreur de téléchargement', err);
+        this.downloadFile = null;
+      }
+    });
+  }
+
+
+
   findallcommandes() {
 
     this.commandeService.getCommandes().subscribe((data) => {

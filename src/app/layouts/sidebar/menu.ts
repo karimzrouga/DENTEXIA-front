@@ -11,18 +11,11 @@ export const MENU: MenuItem[] = [
     id: 2,
     label: 'DASHBOARD',
     icon: 'ph-gauge',
-    subItems: [],
+     link: '/dash',
     acces: ["ADMIN"],
 
   },
-  {
-    id: 9,
-    label: 'DASHBOARD',
-    icon: 'ph-gauge',
-    subItems: [],
-    acces: ["CLIENT"],
-
-  },
+ 
   {
     id: 3,
     label: 'Prothéon',
@@ -48,7 +41,7 @@ export const MENU: MenuItem[] = [
     id: 4,
     label: 'APPS',
     isTitle: true
-    , acces: ["ADMIN", "CLIENT"],
+    , acces: ["ADMIN"],
   },
   {
     id: 5,

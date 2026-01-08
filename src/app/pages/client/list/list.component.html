@@ -336,8 +336,9 @@
                                 {{ getStatusLabel(commandesDetail.status) }}
                             </span>
                         </div>
-                        <button class="btn btn-outline-danger btn-sm" (click)="removecommandes(commandesDetail.id)"
-                            title="Supprimer commande">
+
+                        <button *ngIf="commandesDetail.status === 'EN_ATTENTE'" class="btn btn-outline-danger btn-sm"
+                            (click)="removecommandes(commandesDetail.id)" title="Supprimer commande">
                             <i class="ph-trash me-1"></i> Supprimer
                         </button>
                     </div>
@@ -345,6 +346,20 @@
                     <!-- Info Card -->
                     <div class="card shadow-sm rounded-3 p-4 bg-light">
                         <div class="row g-4">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h5 class="fw-semibold mb-0">
+
+                                </h5>
+
+                                <button type="button"
+                                    class="btn btn-outline-success btn-sm rounded-pill d-flex align-items-center"
+                                    title="Télécharger la facture" *ngIf="commandesDetail.status === 'TERMINEE'"
+                                    (click)="downloadPdf(commandesDetail.id)">
+                                    <i class="bi bi-file-earmark-arrow-down me-1"></i>
+                                    Télécharger
+                                    <span *ngIf="downloadFile" class="spinner-border spinner-border-sm ms-2"></span>
+                                </button>
+                            </div>
 
                             <div class="col-12">
                                 <h6 class="text-uppercase text-muted fw-semibold small mb-3">Détails de la commande</h6>
@@ -392,8 +407,10 @@
                                                             class="d-flex align-items-center justify-content-between bg-light rounded-3 px-3 py-2 mb-2 hover-shadow-sm">
                                                             <div class="d-flex align-items-center gap-2">
                                                                 <i class="bi bi-file-earmark-text text-success"></i>
-                                                                <span class="fw-medium">{{ file.fileName
-                                                                    }}.{{file.fileType }}</span>
+                                                                <span class="fw-medium file-name"
+                                                                    title="{{ file.fileName }}.{{file.fileType}}">
+                                                                    {{ file.fileName }}.{{file.fileType}}
+                                                                </span>
 
                                                             </div>
                                                             <button
@@ -418,8 +435,11 @@
                                                             class="d-flex align-items-center justify-content-between bg-light rounded-3 px-3 py-2 mb-2 hover-shadow-sm">
                                                             <div class="d-flex align-items-center gap-2">
                                                                 <i class="bi bi-file-earmark-text text-primary"></i>
-                                                                <span class="fw-medium">{{ file.fileName
-                                                                    }}.{{file.fileType }}</span>
+                                                                <span class="fw-medium file-name"
+                                                                    title="{{ file.fileName }}.{{file.fileType}}">
+                                                                    {{ file.fileName }}.{{file.fileType}}
+                                                                </span>
+
 
                                                             </div>
                                                             <button

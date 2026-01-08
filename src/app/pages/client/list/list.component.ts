@@ -10,6 +10,7 @@ import { User } from 'src/app/core/models/auth.models';
 import { Commande } from 'src/app/core/models/commande.models';
 import { Media } from 'src/app/core/models/Media';
 import { Type } from 'src/app/core/models/Type.models';
+import { Router } from '@angular/router';
 
 
 @Component({
@@ -43,9 +44,11 @@ export class ListComponent {
   typesCommande: Type[] = [];
   selectedType: any = null;
   loadingFile: string | null = null;
+  downloadFile: string | null = null;
+
   constructor(private formBuilder: UntypedFormBuilder,
     public commandeService: CommandeService,
-    private toastr: ToastrService, private typeCommandeService: TypeCommandeService) {
+    private toastr: ToastrService, private typeCommandeService: TypeCommandeService, private router: Router) {
   }
   ngOnInit(): void {
 
@@ -82,6 +85,31 @@ export class ListComponent {
 
     });
   }
+
+
+
+  downloadPdf(id: number) {
+    this.downloadFile = 'facture';
+
+    this.commandeService.downloadFacture(id).subscribe({
+      next: (data: Blob) => {
+        const fileURL = window.URL.createObjectURL(data);
+        const a = document.createElement('a');
+        a.href = fileURL;
+        a.download = `facture_${id}.pdf`;
+        a.click();
+        window.URL.revokeObjectURL(fileURL);
+        this.downloadFile = null;
+      },
+      error: (err) => {
+        console.error('Erreur de téléchargement', err);
+        this.downloadFile = null;
+      }
+    });
+  }
+
+
+
   //find all
   findalltypes() {
     this.typeCommandeService.getTypes().subscribe((data) => {
@@ -431,7 +459,13 @@ export class ListComponent {
       },
       error: (err) => {
         this.loadingFile = null;
+        if (err.status === 402) {
+          this.toastr.info('Paiement requis pour accéder à ce fichier.', 'Paiement requis');
+          this.router.navigate([`/client/payment/${this.commandesDetail.id}`]);
+          return;
+        }
         this.toastr.warning("Vous n'avez pas le droit de télécharger ce fichier verifier paiement.");
+
       }
     });
   }

@@ -1,0 +1,202 @@
+<!-- Start Breadcrumbs -->
+<app-breadcrumbs title="ANALYTIQUE" [breadcrumbItems]="breadCrumbItems"></app-breadcrumbs>
+<!-- End Breadcrumbs -->
+<!-- Sélecteur d'année -->
+<div class="d-flex justify-content-end align-items-center mb-3">
+    <label for="yearSelect" class="me-2 fw-semibold">Année :</label>
+    <select id="yearSelect" class="form-select w-auto" [(ngModel)]="selectedYear" (change)="onYearChange()">
+        <option *ngFor="let y of availableYears" [value]="y">{{ y }}</option>
+    </select>
+</div>
+<div *ngIf="filteredData?.length>0" class="row">
+    <div *ngFor="let data of filteredData" class="col-xl-3 col-md-6 col-sm-12">
+        <div class="card analytics-card shadow-sm border-0">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <p class="text-muted mb-2 text-uppercase small fw-semibold">{{data.title}}</p>
+                        <h3 class="mb-4"><span class="counter-value" [countUp]="data.count"></span></h3>
+
+                        <div class="d-flex align-items-center">
+                            <span class="badge bg-{{data.color}}-subtle text-{{data.color}} me-2">
+                                <i class="bi {{data.icon}} me-1"></i>{{data.percentage}}%
+
+                            </span>
+                            <small class="text-muted ml-2">{{selectedYear}}</small>
+
+                        </div>
+                    </div>
+
+
+                </div>
+
+                <div class="mt-3">
+                    <div class="progress" style="height: 4px;">
+                        <div class="progress-bar bg-{{data.color}}" role="progressbar" [style.width.%]="data.percentage"
+                            aria-valuenow="data.progress" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <div class="d-flex justify-content-between mt-1">
+                        <small class="text-muted"></small>
+                        <small class="fw-semibold">{{data.percentage}}%</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--end col-->
+</div>
+<!--end row-->
+
+<div class="row">
+
+    <div class="col-xl-12">
+        <div class="card card-height-100">
+            <div class="card-header align-items-center d-flex">
+                <h6 class="card-title mb-0 flex-grow-1">Revenue Overview</h6>
+
+            </div>
+            <div class="card-body">
+                <div id="balance_overview" class="apex-charts ms-n3" dir="ltr" *ngIf="balance_overviewChart">
+                    <apx-chart [series]="balance_overviewChart.series" [chart]="balance_overviewChart.chart"
+                        [markers]="balance_overviewChart.markers" [grid]="balance_overviewChart.grid"
+                        [legend]="balance_overviewChart.legend" [dataLabels]="balance_overviewChart.dataLabels"
+                        [colors]="balance_overviewChart.colors" [xaxis]="balance_overviewChart.xaxis"
+                        [stroke]="balance_overviewChart.stroke" dir="ltr"></apx-chart>
+                </div>
+                <div class="table-responsive table-card mb-0 mt-2">
+                    <table class="table table-sm table-borderless align-middle text-center mb-0 table-nowrap">
+                        <tbody>
+                            <tr>
+                                <td class="text-start border-bottom-0">
+                                    <i class="bi bi-diamond-fill align-baseline me-1 text-primary"></i> Total Revenue
+                                </td>
+                                <th>{{ totalRevenue | number:'1.0-2' }}€</th>
+                                <td class="text-muted">
+                                    <span [class.text-success]="revenueChange >= 0"
+                                        [class.text-danger]="revenueChange < 0">
+                                        <i class="bi"
+                                            [ngClass]="{'bi-caret-up-fill': revenueChange >= 0, 'bi-caret-down-fill': revenueChange < 0}"></i>
+                                        {{ revenueChange | number:'1.2-2' }}%
+                                    </span>
+                                    than {{ lastYear }}
+                                </td>
+
+                            </tr>
+
+
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+    </div><!--end col-->
+</div><!--end row-->
+
+<div class="row">
+    <div class="col-xl-8">
+        <div class="card">
+            <div class="card-header d-flex">
+                <h4 class="card-title mb-0 flex-grow-1">Repartition par Type</h4>
+
+            </div>
+            <div class="card-body">
+                <div echarts [options]="propertytypeChart" id="property_type" style="height: 336px;"></div>
+            </div>
+        </div>
+    </div><!--end col-->
+
+
+    <div *ngIf="clientStats" class="col-xl-4">
+        <div class="card card-height-100 border-0 overflow-hidden">
+            <div class="card-body p-0">
+                <div class="row g-0">
+
+
+                    <div class="col-md-6"> <!-- card -->
+                        <div class="card shadow-none border-bottom rounded-0 mb-0">
+                            <div class="card-body">
+                                <div class="avatar-sm"> <span
+                                        class="avatar-title bg-dark-subtle text-dark rounded-circle fs-3"> <i
+                                            class="ph-bag"></i> </span> </div>
+                                <div class="mt-4">
+                                    <p class="text-uppercase fw-medium text-muted text-truncate fs-sm">Plus Actif</p>
+                                    <h6 class="fw-semibold mb-3">{{
+                                        clientStats.plusActif.nom }} {{ clientStats.plusActif.prenom }}
+
+                                    </h6>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <p class="text-muted mb-0">Commandes : {{ clientStats.plusActif.nbCommandes }}
+                                        </p>
+                                    </div>
+                                </div>
+                            </div><!-- end card body -->
+                        </div><!-- end card -->
+                    </div><!-- end col -->
+
+
+                    <div class="col-md-6"> <!-- card -->
+                        <div class="card shadow-none border-bottom rounded-0 mb-0">
+                            <div class="card-body">
+                                <div class="avatar-sm"> <span
+                                        class="avatar-title bg-dark-subtle text-dark rounded-circle fs-3"> <i
+                                            class="ph-bag"></i> </span> </div>
+                                <div class="mt-4">
+                                    <p class="text-uppercase fw-medium text-muted text-truncate fs-sm">Moins Actif</p>
+                                    <h6 class="fw-semibold mb-3">{{
+                                        clientStats.moinsActif.nom }} {{ clientStats.moinsActif.prenom }}
+
+                                    </h6>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <p class="text-muted mb-0">Commandes : {{ clientStats.moinsActif.nbCommandes }}
+                                        </p>
+                                    </div>
+                                </div>
+                            </div><!-- end card body -->
+                        </div><!-- end card -->
+                    </div><!-- end col -->
+
+
+                    <div class="col-md-6"> <!-- card -->
+                        <div class="card shadow-none border-end-md border-bottom rounded-0 mb-0">
+                            <div class="card-body">
+                                <div class="avatar-sm"> <span
+                                        class="avatar-title bg-info-subtle text-info rounded-circle fs-3"> <i
+                                            class="ph-users-three"></i> </span> </div>
+                                <div class="mt-4">
+                                    <p class="text-uppercase fw-medium text-muted text-truncate fs-sm">Total Clients</p>
+                                    <h4 class="fw-semibold mb-3"><span class="counter-value"
+                                            [countUp]="clientStats.totalClients"></span></h4>
+
+                                </div>
+                            </div><!-- end card body -->
+                        </div><!-- end card -->
+                    </div><!-- end col -->
+
+                    <div class="col-md-6"> <!-- card -->
+                        <div class="card shadow-none border-top border-top-md-0 rounded-0 mb-0">
+                            <div class="card-body">
+                                <div class="avatar-sm"> <span
+                                        class="avatar-title bg-info-subtle text-info rounded-circle fs-3"> <i
+                                            class="ph-user"></i> </span> </div>
+                                <div class="mt-4">
+                                    <p class="text-uppercase fw-medium text-muted text-truncate fs-sm">Comptes
+                                        désactivés</p>
+                                    <h4 class="fw-semibold mb-3"><span class="counter-value"
+                                            [countUp]=" clientStats.comptesDesactives "></span>
+                                    </h4>
+
+                                </div>
+                            </div><!-- end card body -->
+                        </div><!-- end card -->
+                    </div><!-- end col -->
+                </div> <!-- end row-->
+            </div>
+        </div>
+    </div><!--end col-->
+
+
+
+
+</div>
+<!--end col-->

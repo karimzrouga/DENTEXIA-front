@@ -6,11 +6,14 @@ import { ServiceComponent } from './setting/service/service.component';
 import { ProfileSettingsComponent } from './setting/profile-settings/profile-settings.component';
 import { CommandeComponent } from './commande/commande.component';
 import { TypecommandeComponent } from './typecommande/typecommande.component';
+import { DashboardComponent } from './dashboard/dashboard.component';
 
 const routes: Routes = [
 
 
-  { path: '', redirectTo: 'acceuil', pathMatch: 'full' },
+  { path: '', redirectTo: '', pathMatch: 'full' },
+  { path: '', component: DashboardComponent },
+
   { path: 'acceuil', component: AccueilComponent },
   { path: 'service', component: ServiceComponent },
   { path: 'profile', component: ProfileSettingsComponent },

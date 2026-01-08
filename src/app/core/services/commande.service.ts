@@ -25,7 +25,7 @@ export class CommandeService {
   getCommandesByUser(id: any): Observable<Commande[]> {
     return this.http.get<Commande[]>(`${this.apiUrl}/client/${id}`);
   }
-  getCommandeById(id: string): Observable<Commande> {
+  getCommandeById(id: string | number): Observable<Commande> {
     return this.http.get<Commande>(`${this.apiUrl}/${id}`);
   }
 
@@ -47,6 +47,8 @@ export class CommandeService {
   deleteFile(id: number): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}/file/${id}`);
   }
-
+  downloadFacture(id: number): Observable<Blob> {
+    return this.http.get(`${GlobalComponent.API_URL}factures/${id}`, { responseType: 'blob' });
+  }
 
 }
